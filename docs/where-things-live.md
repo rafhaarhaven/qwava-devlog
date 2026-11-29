@@ -54,7 +54,7 @@ The map of documentation locations. This file lists locations only, never conten
 - Watch language: the phone sends the pick in `WatchStatusStore.swift` (`sendLanguage`); the watch receives it in `WatchLanguageReceiver.swift` and stores it in the shared App Group, read by `WatchLanguage` in `WatchStore.swift` and by `QwavaWatchWidget.swift`.
 - Deck card height in the carousel: `DeckCardSizing.swift` (design height, the air on short screens, the image floor), asked by `CardCarouselView.swift`; tests: `DeckCardSizingTests.swift`.
 - Tab page headers: `PageHeader.swift` (title, subline, buttons, how far the title sits from the top); the minimum top air where the status bar sits on the side (iPhone Duo): `MinimumTopSpace.swift`, also used by `SpaceDetailScaffold.swift` and `HomeSearchOverlay.swift`.
-- Random deck order: `PersonalizationEngine.seededShuffle`; the seed starts random per launch in `MainTabsView.swift` and `FavoritesView.swift`; tests: `SeededShuffleTests.swift`.
+- Random deck order: `PersonalizationEngine.seededShuffle`; the seed starts random per launch in `MainTabsView.swift` and `FavoritesView.swift`; tests: `SeededShuffleTests.swift`. Android: the seed starts random per launch in `HomeShuffle` (`PersonalizationEngine.kt`) and `FavoritesShuffle` (`FavoritesOrder.kt`); tests: `SeededShuffleTests.kt`.
 
 ## Before a release
 
