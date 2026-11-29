@@ -2,7 +2,7 @@
 
 The single source of truth for the Spanish version of Qwava. Read this before translating any deck copy, question, follow up, message line or UI string. It sits alongside `QUESTION_WRITING_RULES.md` and `DECK_COPY_RULES.md`, which still apply: this file only records what is different in Spanish. `GERMAN_COPY_RULES.md` is the model; where a lesson was learned in German, it is carried over here so it is not learned twice.
 
-Started November 2026, before the first translated row. It grows with the translation: every settled word and every trap caught goes in here.
+Started November 2026, before the first translated row. The whole library (deck copy, 4,330 questions, 8,840 follow ups) was translated and reviewed by the end of November 2026. It grows with the translation: every settled word and every trap caught goes in here.
 
 ## Which Spanish
 
@@ -35,6 +35,8 @@ How to choose a word, in this order:
 **Drop the subject pronoun.** `¿Qué harías?`, not `¿Qué harías tú?`. Keep `tú` only where there is a contrast (`¿Y tú?`).
 
 **`lo` and `la` for a person as direct object, not `le`.** `¿Quién lo conoce mejor?`
+
+Exception: when the person's gender is unknown (`tu hermano o hermana`, `alguien`, `esa persona`), `lo` or `la` would pick one, so use `le` or rephrase without the pronoun: `¿Sabe que le elegirías?`, `¿Qué te frena de buscarle?`.
 
 ## What gets translated
 
@@ -76,6 +78,10 @@ The IDs are the link between the English, German and Spanish rows. **Never renum
 
 **Roles instead of people** where it reads naturally: `la dirección` for a director, `quien manda` or `tu jefe` (third party) for a manager.
 
+**Groups that include the reader.** A question to the whole table (`¿Quién de aquí...?`, `mientras estamos todos`) may use the plural `todos`, as for third parties: no single reader is made to pick. Avoid `nosotros` where an easy noun exists: `esta familia`, `lo nuestro`, `tú y yo`, `esta generación`.
+
+**Siblings.** `tu hermano o hermana` for one sibling, so nobody answers about a brother they do not have. Follow ups refer back with `esa persona`, `le` or no pronoun.
+
 ## Punctuation
 
 - **Opening and closing marks, always both.** `¿` with `?`, `¡` with `!`. Every question has exactly one pair.
@@ -101,9 +107,21 @@ Spanish runs 15 to 25 percent longer than English, and every question also carri
 
 Where Spanish cannot fit, cut an idea rather than shrink the type.
 
-**2. A Spanish average (it catches drift).** Spanish gets its own average, not tied to English or German. It does not exist yet: measure it after the first five question decks and write it here, then again when the library is complete. From then on, new or rewritten rows aim at or below it.
+**2. A Spanish average (it catches drift).** Spanish gets its own average, not tied to English or German. Measured on the complete library in November 2026 (4,330 questions, 65 decks):
+
+- Questions: **61.0** (median 61), against 64.4 in English and 59.5 in German.
+- Widget eligible questions: **53.9** (411 questions).
+- Follow ups, `question` tier: **40.2**; `question_2` tier: **33.8**.
+
+New or rewritten rows aim at or below these. Recompute with a script every session, as for English.
 
 **Verify with a script before presenting anything.** Never eyeball a character count.
+
+## Traps caught in review
+
+- **`¿Por qué` means why.** English "What did you argue about?", "What would you pay for?", "What were you known for?" must not become `¿Por qué discutías?`, `¿Por qué pagarías?`, `¿Por qué te conocían?`: a Spanish reader hears "why". Use `¿Sobre qué...?`, `¿En qué gastarías...?`, `¿Qué fama tenías...?`. `¿Por qué` plus a noun (`¿Por qué calle...?`) is fine. Script check: every `¿Por qué` whose English row has no "why" or "reason" gets a human look.
+- **`hasta ahora` and `hasta el estribillo`** mean "only now" in Mexico and "until now" elsewhere. Use `solo ahora`, `solo con`.
+- **Rioplatense slips in.** The traps above came from one writer drifting toward Buenos Aires Spanish. Run the regional list in the table on every batch, not only the Spain words.
 
 ## Constructions that save characters
 
@@ -143,6 +161,18 @@ Words that differ by country, and what Qwava says. This list is settled as rows 
 | to chat | `conversar`, `hablar` | `platicar`, `charlar un rato` where it sounds local |
 | weekend | `fin de semana` | `finde` |
 | morning | `por la mañana` | bare `mañana`, which also means tomorrow |
+| in the morning, at night | `por la mañana`, `por la tarde`, `por la noche`, `de noche` | `a la mañana`, `a la noche` (Rioplatense); `a la mañana siguiente` is fine |
+| cake | `pastel` | `torta` (a sandwich in Mexico), `tarta` |
+| fridge | `refrigerador` | `heladera`, `nevera`, `refri` |
+| club | `discoteca` | `boliche`, `antro` |
+| butter | `mantequilla` | `manteca` |
+| living room | `sala` | `living`, `salón` |
+| food box | `recipiente` | `táper`, `tupper` |
+| wardrobe | `clóset` | `ropero`, `armario` |
+| tiring | `agotador`, `cansancio` | `cansador` |
+| in a rush | `con prisa` | `a las apuradas` |
+| just, only then | `apenas`, `solo`, `hace un momento` | `recién` in the Rioplatense sense; `recién llegado` and `recién sacado` are fine |
+| to turn around | `cambiar`, `rescatar`, `volcar` | `dar vuelta` |
 
 **Home splits three ways**, as in German: `casa` for the place, `en casa` for being there, `hogar` for belonging.
 
@@ -200,7 +230,7 @@ Verify with a script per deck: every row should contain at least one anchor word
 
 ## Localize, do not translate
 
-- **References to English** become references to Spanish: "a phrase you can't translate into English" is `al español`.
+- **References to English** become `otro idioma` or `tu idioma`, not `al español`: "a phrase you can't translate into English" is `imposible de traducir a otro`. A Spanish speaker in Berlin or Miami speaks more than one language, and English is not the other one for everyone.
 - **Seasons are not months.** Half of the Spanish speaking world has summer in January. Never tie a season to a month, to Christmas, or to the school year. `en verano` is fine; `en las vacaciones de agosto` is not.
 - **Places and customs** that only exist in the United States or Germany get the nearest thing a reader in any Spanish speaking country knows, or a plain description.
 - **Money** stays without a currency: `mucho dinero`, not an amount in euros or dollars.
@@ -229,6 +259,7 @@ Lessons from German, applied from the first batch:
 - the banned words
 - a watch list of adjectives that usually speak to the reader (`orgulloso`, `cansado`, `seguro`, `nervioso`, `contento`, `preocupado`, `agradecido`, `emocionado`, `tranquilo`, `listo`, `solo`, `mismo`, `bienvenido`); each hit gets a human look, since some are fine
 - the widest word per row against 327 and 280 points
+- every `¿Por qué` whose English row has no "why" or "reason"
 - duplicates against every row already delivered
 - the running Spanish average
 
