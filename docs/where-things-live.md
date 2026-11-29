@@ -53,8 +53,10 @@ The map of documentation locations. This file lists locations only, never conten
 - Android release build: R8 is on; the keep rules live in `app/proguard-rules.pro` (Gson field names in `data` and `models`, App Check, Credential Manager). Resource shrinking stays off, since deck covers load by name.
 - Watch language: the phone sends the pick in `WatchStatusStore.swift` (`sendLanguage`); the watch receives it in `WatchLanguageReceiver.swift` and stores it in the shared App Group, read by `WatchLanguage` in `WatchStore.swift` and by `QwavaWatchWidget.swift`.
 - Deck card height in the carousel: `DeckCardSizing.swift` (design height, the air on short screens, the image floor), asked by `CardCarouselView.swift`; tests: `DeckCardSizingTests.swift`.
-- Tab page headers: `PageHeader.swift` (title, subline, buttons, how far the title sits from the top); the minimum top air where the status bar sits on the side (iPhone Duo): `MinimumTopSpace.swift`, also used by `SpaceDetailScaffold.swift` and `HomeSearchOverlay.swift`.
+- Tab page headers: `PageHeader.swift` (title, subline, buttons, how far the title sits from the top); Android twin `ui/components/QwavaPageHeader.kt` (`TITLE_TOP` sets the top space for all five tabs); the minimum top air where the status bar sits on the side (iPhone Duo): `MinimumTopSpace.swift`, also used by `SpaceDetailScaffold.swift` and `HomeSearchOverlay.swift`.
 - Random deck order: `PersonalizationEngine.seededShuffle`; the seed starts random per launch in `MainTabsView.swift` and `FavoritesView.swift`; tests: `SeededShuffleTests.swift`. Android: the seed starts random per launch in `HomeShuffle` (`PersonalizationEngine.kt`) and `FavoritesShuffle` (`FavoritesOrder.kt`); tests: `SeededShuffleTests.kt`.
+- Home order on Android: sort and pin for the app run in `HomeOrder` (`PersonalizationEngine.kt`); the 30 minute reset after a long time away in `AwayReset.kt` (`HomeComeback`, called from `MainActivity` onStart and onStop); tests: `AwayResetTests.kt`.
+- Quick Mix choices: saved under `qwava_mix_participants`, `qwava_mix_familiarity` and `qwava_mix_depth` on both platforms (`MixView.swift`, `QuickMixScreen.kt`); Reset settings removes them.
 
 ## Before a release
 
