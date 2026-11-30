@@ -5,8 +5,10 @@ Usage: python3 build_content.py CSV_DIR OUT_DIR LIVE_DIR
 
 CSV_DIR holds the seven sheet exports: decks, deck_filters, deck_labels,
 questions, follow_ups, messages, decksfav (each NAME.csv).
-OUT_DIR receives the English files and their de_ twins, in the exact format
-the apps load (json, 1 space indent, UTF-8, trailing newline).
+OUT_DIR receives the English files and their de_ and es_ twins, in the exact
+format the apps load (json, 1 space indent, UTF-8, trailing newline).
+The es_ (Spanish) twins are built only when the questions sheet has a
+question_es column; until then the build is English and German as before.
 LIVE_DIR is the folder with the current live files (Qwava/Qwava in the iOS
 repo). It is read only: the checks compare against it and read
 person_matching.json from it.
@@ -53,78 +55,83 @@ def pick(row, keys):
     return {k: row[k] for k in keys}
 
 
-def german(row, keys, text_map):
-    """Same row with the German columns swapped in. text_map: json key -> German csv column."""
+ALL_LANGS = [("de", "German"), ("es", "Spanish")]  # (column suffix and file prefix, name)
+
+
+def langs_in(csv_dir):
+    """German always; Spanish once the questions sheet has its column."""
+    with open(os.path.join(csv_dir, "questions.csv"), encoding="utf-8-sig", newline="") as f:
+        header = next(csv.reader(f))
+    return [(code, name) for code, name in ALL_LANGS if code == "de" or "question_" + code in header]
+
+
+def localized(row, keys, text_map):
+    """Same row with the translated columns swapped in. text_map: json key -> csv column."""
     out = pick(row, keys)
-    for key, de_col in text_map.items():
-        out[key] = row[de_col]
+    for key, col in text_map.items():
+        out[key] = row[col]
     return out
 
 
-def build_decks(rows, keys):
-    """Every field with a matching NAME_de column in the sheet takes its German text from there."""
-    en = [pick(r, keys) for r in rows]
-    de = [german(r, keys, {k: k + "_de" for k in keys if k + "_de" in r}) for r in rows]
-    return en, de
+def build_decks(rows, keys, code):
+    """Every field with a matching NAME_xx column in the sheet takes its translated text from there."""
+    return [localized(r, keys, {k: k + "_" + code for k in keys if k + "_" + code in r}) for r in rows]
 
 
-def build_labels(rows):
-    """One entry per deck in deck_order, with its tags; a row with no tag gives an empty list."""
-    en, de, index = [], [], {}
+def build_labels(rows, code=None):
+    """One entry per deck in deck_order, with its tags; a row with no tag gives an empty list.
+    code None is English; otherwise the label comes from label_<code>."""
+    out, index = [], {}
     for r in rows:
         key = r["deck_key"]
         if key not in index:
-            index[key] = len(en)
-            base = {"_ref": r["_ref"], "deck_key": key,
-                    "label_color": r["label_color"], "label_text_color": r["label_text_color"]}
-            en.append(dict(base, highlight_tags=[]))
-            de.append(dict(base, highlight_tags=[]))
+            index[key] = len(out)
+            out.append({"_ref": r["_ref"], "deck_key": key, "label_color": r["label_color"],
+                        "label_text_color": r["label_text_color"], "highlight_tags": []})
         if not r["tag"]:
             continue
-        i = index[key]
-        for out, label in ((en, r["label"]), (de, r["label_de"])):
-            tag = {"tag": r["tag"], "priority": int(r["priority"]), "label": label}
-            if r["locale"]:
-                tag["locale"] = r["locale"]
-            out[i]["highlight_tags"].append(tag)
-    return en, de
+        tag = {"tag": r["tag"], "priority": int(r["priority"]),
+               "label": r["label"] if code is None else r["label_" + code]}
+        if r["locale"]:
+            tag["locale"] = r["locale"]
+        out[index[key]]["highlight_tags"].append(tag)
+    return out
 
 
 def build(csv_dir, out_dir):
     os.makedirs(out_dir, exist_ok=True)
+    langs = langs_in(csv_dir)
     decks = read_csv(csv_dir, "decks")
-    de_names = {r["deck_key"]: r["title_de"] for r in decks}
-
-    en, de = build_decks(decks, DECK_KEYS)
-    write_json(out_dir, "decks", en)
-    write_json(out_dir, "de_decks", de)
-
-    en, de = build_decks(read_csv(csv_dir, "decksfav"), FAV_KEYS)
-    write_json(out_dir, "decksfav", en)
-    write_json(out_dir, "de_decksfav", de)
-
-    write_json(out_dir, "deck_filters", [pick(r, FILTER_KEYS) for r in read_csv(csv_dir, "deck_filters")])
-
-    en, de = build_labels(read_csv(csv_dir, "deck_labels"))
-    write_json(out_dir, "deck_labels", en)
-    write_json(out_dir, "de_deck_labels", de)
-
+    fav = read_csv(csv_dir, "decksfav")
+    labels = read_csv(csv_dir, "deck_labels")
     questions = read_csv(csv_dir, "questions")
+    follow_ups = read_csv(csv_dir, "follow_ups")
+    messages = read_csv(csv_dir, "messages")
+
+    write_json(out_dir, "decks", [pick(r, DECK_KEYS) for r in decks])
+    write_json(out_dir, "decksfav", [pick(r, FAV_KEYS) for r in fav])
+    write_json(out_dir, "deck_filters", [pick(r, FILTER_KEYS) for r in read_csv(csv_dir, "deck_filters")])
+    write_json(out_dir, "deck_labels", build_labels(labels))
     write_json(out_dir, "questions", [pick(r, QUESTION_KEYS) for r in questions])
-    de = []
-    for r in questions:
-        q = german(r, QUESTION_KEYS, {"question": "question_de"})
-        q["deck_name"] = de_names.get(r["deck_key"], r["deck_name"])
-        de.append(q)
-    write_json(out_dir, "de_questions", de)
+    write_json(out_dir, "follow_ups", [pick(r, FOLLOW_UP_KEYS) for r in follow_ups])
+    write_json(out_dir, "messages", [pick(r, MESSAGE_KEYS) for r in messages])
 
-    rows = read_csv(csv_dir, "follow_ups")
-    write_json(out_dir, "follow_ups", [pick(r, FOLLOW_UP_KEYS) for r in rows])
-    write_json(out_dir, "de_follow_ups", [german(r, FOLLOW_UP_KEYS, {"text": "text_de"}) for r in rows])
-
-    rows = read_csv(csv_dir, "messages")
-    write_json(out_dir, "messages", [pick(r, MESSAGE_KEYS) for r in rows])
-    write_json(out_dir, "de_messages", [german(r, MESSAGE_KEYS, {"text": "text_de"}) for r in rows])
+    for code, _ in langs:
+        p = code + "_"
+        names = {r["deck_key"]: r["title_" + code] for r in decks}
+        write_json(out_dir, p + "decks", build_decks(decks, DECK_KEYS, code))
+        write_json(out_dir, p + "decksfav", build_decks(fav, FAV_KEYS, code))
+        write_json(out_dir, p + "deck_labels", build_labels(labels, code))
+        qs = []
+        for r in questions:
+            q = localized(r, QUESTION_KEYS, {"question": "question_" + code})
+            q["deck_name"] = names.get(r["deck_key"], r["deck_name"])
+            qs.append(q)
+        write_json(out_dir, p + "questions", qs)
+        write_json(out_dir, p + "follow_ups",
+                   [localized(r, FOLLOW_UP_KEYS, {"text": "text_" + code}) for r in follow_ups])
+        write_json(out_dir, p + "messages",
+                   [localized(r, MESSAGE_KEYS, {"text": "text_" + code}) for r in messages])
 
 
 # ---------------------------------------------------------------- checks
@@ -161,6 +168,8 @@ def read_live(live_dir, name):
 def check(csv_dir, live_dir):
     blockers, warnings = [], []
     B, W = blockers.append, warnings.append
+    codes = [code for code, _ in langs_in(csv_dir)]
+    names = dict(ALL_LANGS)
 
     decks = read_csv(csv_dir, "decks")
     filters = read_csv(csv_dir, "deck_filters")
@@ -191,8 +200,8 @@ def check(csv_dir, live_dir):
 
     # decks
     dupes(decks, "deck_key", "decks")
-    required(decks, ["deck_key", "number", "title", "subtitle", "description", "image_base",
-                     "title_de", "subtitle_de", "description_de"], "decks", "deck_key")
+    required(decks, ["deck_key", "number", "title", "subtitle", "description", "image_base"]
+             + [f + "_" + c for c in codes for f in ("title", "subtitle", "description")], "decks", "deck_key")
     for r in decks:
         for c in r:
             if c.endswith("_color") and not COLOR.match(r[c]):
@@ -222,8 +231,10 @@ def check(csv_dir, live_dir):
         if r["tag"]:
             if not r["priority"].isdigit():
                 B(f"{where}: tag '{r['tag']}' has no number as priority")
-            if not r["label"].strip() or not r["label_de"].strip():
-                B(f"{where}: tag '{r['tag']}' is missing its label in English or German")
+            for c in [None] + codes:
+                col = "label" if c is None else "label_" + c
+                if not r[col].strip():
+                    B(f"{where}: tag '{r['tag']}' is missing its label in {'English' if c is None else names[c]}")
             if (r["deck_key"], r["tag"]) in seen_tags:
                 B(f"{where}: tag '{r['tag']}' appears twice")
             seen_tags.add((r["deck_key"], r["tag"]))
@@ -238,7 +249,8 @@ def check(csv_dir, live_dir):
 
     # questions
     dupes(questions, "question_id", "questions")
-    required(questions, ["deck_key", "question_id", "question", "question_de"], "questions", "question_id")
+    required(questions, ["deck_key", "question_id", "question"] + ["question_" + c for c in codes],
+             "questions", "question_id")
     for r in questions:
         where = f"questions '{r['question_id']}'"
         if r["deck_key"] not in deck_set:
@@ -248,17 +260,18 @@ def check(csv_dir, live_dir):
         allowed(r["widget_eligible"], "widget_eligible", where)
         allowed(r["closeness"], "q_closeness", where)
         allowed(r["group_only"], "group_only", where)
-        for c in ("question", "question_de"):
+        for c in ["question"] + ["question_" + c for c in codes]:
             if DASH.search(r[c]):
                 B(f"{where}: dash in {c}: {r[c]}")
         if r["widget_eligible"] == "TRUE" and len(r["question"]) > WIDGET_MAX:
             W(f"{where}: widget question is {len(r['question'])} characters, over {WIDGET_MAX}")
-        if r["de_status"] != "done":
-            W(f"{where}: German status is '{r['de_status'] or 'empty'}', not done")
+        for c in codes:
+            if r[c + "_status"] != "done":
+                W(f"{where}: {names[c]} status is '{r[c + '_status'] or 'empty'}', not done")
 
     # follow ups
     dupes(follow_ups, "followup_id", "follow_ups")
-    required(follow_ups, ["tier", "followup_id", "text", "text_de"], "follow_ups", "followup_id")
+    required(follow_ups, ["tier", "followup_id", "text"] + ["text_" + c for c in codes], "follow_ups", "followup_id")
     qids = {r["question_id"] for r in questions}
     tiers = set()
     for r in follow_ups:
@@ -274,11 +287,12 @@ def check(csv_dir, live_dir):
             if r["deck_key"] not in deck_set:
                 B(f"{where}: deck '{r['deck_key']}' does not exist")
             tiers.add((r["question_id"], r["tier"]))
-        for c in ("text", "text_de"):
+        for c in ["text"] + ["text_" + c for c in codes]:
             if DASH.search(r[c]):
                 B(f"{where}: dash in {c}: {r[c]}")
-        if r["de_status"] != "done":
-            W(f"{where}: German status is '{r['de_status'] or 'empty'}', not done")
+        for c in codes:
+            if r[c + "_status"] != "done":
+                W(f"{where}: {names[c]} status is '{r[c + '_status'] or 'empty'}', not done")
     for q in sorted(qids):
         missing = [t for t in ("question", "question_2") if (q, t) not in tiers]
         if missing:
@@ -286,29 +300,33 @@ def check(csv_dir, live_dir):
 
     # messages
     dupes(messages, "message_id", "messages")
-    required(messages, ["message_id", "text", "text_de"], "messages", "message_id")
+    required(messages, ["message_id", "text"] + ["text_" + c for c in codes], "messages", "message_id")
     for r in messages:
         where = f"messages '{r['message_id']}'"
         allowed(r["recency"], "recency", where)
         allowed(r["closeness"], "msg_closeness", where)
         allowed(r["component"], "component", where)
-        if DASH.search(r["text_de"]):
-            B(f"{where}: dash in text_de: {r['text_de']}")
+        for c in codes:
+            if DASH.search(r["text_" + c]):
+                B(f"{where}: dash in text_{c}: {r['text_' + c]}")
         if DASH.search(r["text"]):
             W(f"{where}: dash in text: {r['text']}")
 
     # new questions against the averages
     live = read_live(live_dir, "questions") or []
     live_ids = {q["question_id"] for q in live}
-    avg_en = statistics.mean(len(r["question"]) for r in questions)
-    avg_de = statistics.mean(len(r["question_de"]) for r in questions)
+    avgs = {"en": statistics.mean(len(r["question"]) for r in questions)}
+    for c in codes:
+        avgs[c] = statistics.mean(len(r["question_" + c]) for r in questions)
     for r in questions:
         if r["question_id"] in live_ids:
             continue
-        if len(r["question"]) > avg_en:
-            W(f"questions '{r['question_id']}' (new): {len(r['question'])} characters, over the English average {avg_en:.1f}")
-        if len(r["question_de"]) > avg_de:
-            W(f"questions '{r['question_id']}' (new): German {len(r['question_de'])} characters, over the German average {avg_de:.1f}")
+        if len(r["question"]) > avgs["en"]:
+            W(f"questions '{r['question_id']}' (new): {len(r['question'])} characters, over the English average {avgs['en']:.1f}")
+        for c in codes:
+            n = len(r["question_" + c])
+            if n > avgs[c]:
+                W(f"questions '{r['question_id']}' (new): {names[c]} {n} characters, over the {names[c]} average {avgs[c]:.1f}")
 
     # person matching only points at real decks
     matching = read_live(live_dir, "person_matching")
@@ -326,7 +344,7 @@ def check(csv_dir, live_dir):
     else:
         W("person_matching.json not found in the live folder, not checked")
 
-    return blockers, warnings, (avg_en, avg_de)
+    return blockers, warnings, avgs
 
 
 # ---------------------------------------------------------------- change report
@@ -340,7 +358,7 @@ REPORT_FILES = [  # (file, id field, what to call it)
     ("follow_ups", "followup_id", "follow up"),
     ("messages", "message_id", "message"),
 ]
-LANGS = [("", "English"), ("de_", "German")]
+LANGS = [("", "English")] + [(code + "_", name) for code, name in ALL_LANGS]
 
 
 def short(value, limit=120):
@@ -356,6 +374,8 @@ def changes(out_dir, live_dir):
         new_ids, gone_ids, edited_ids, order_changed = set(), set(), set(), False
         for prefix, lang in langs:
             new = read_live(out_dir, prefix + name) or []
+            if read_live(out_dir, prefix + name) is None:
+                continue
             old = read_live(live_dir, prefix + name)
             if old is None:
                 details.append(f"{prefix}{name}.json: no live file to compare with")
@@ -411,8 +431,9 @@ if __name__ == "__main__":
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     csv_dir, out_dir, live_dir = sys.argv[1:]
-    blockers, warnings, (avg_en, avg_de) = check(csv_dir, live_dir)
-    print(f"Question averages: English {avg_en:.1f}, German {avg_de:.1f} characters")
+    blockers, warnings, avgs = check(csv_dir, live_dir)
+    names = dict([("en", "English")] + ALL_LANGS)
+    print("Question averages: " + ", ".join(f"{names[c]} {a:.1f}" for c, a in avgs.items()) + " characters")
     print(f"\nBlockers: {len(blockers)}")
     for b in blockers:
         print("  " + b)
