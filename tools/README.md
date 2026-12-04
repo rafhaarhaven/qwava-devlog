@@ -67,3 +67,52 @@ After the build it lists, per file, what is new, removed or edited compared to t
 ### Changing the script
 
 New fields, sheets or rules go into the script in a Decks chat, tested against a fresh export: the build of an unchanged export must still match the live files byte for byte.
+
+## store_screenshots.py: the App Store screenshots
+
+Turns the exports in a release folder into the files App Store Connect accepts. Raf designs each screen once; the script makes the rest. It never changes the `Originals` folder.
+
+### What Raf exports
+
+One PNG per screen into `Originals` inside the release folder (Dropbox, `Qwava_app/Qwava-Material/01 App/Appstore/AppstoreNN/Originals`), named:
+
+- `qwava-EN-01.png` for iPhone, 1320 x 2868
+- `qwava-EN-ipad-01.png` for iPad, 2064 x 2752
+- `qwava-EN-duo-01.png` for the iPhone Duo closed, 1398 x 2034
+- `qwava-EN-duo-open-01.png` for the iPhone Duo open, 2853 x 2007
+
+`EN`, `DE` and `ES` are the languages. Illustrator adds one pixel to the width or height when the artboard does not sit on whole pixels; the script cuts it off.
+
+### How a chat runs it
+
+1. Ask for access to the release folder on Raf's Mac. Writing the finished files there needs Raf's yes in that chat.
+2. Check first, and send Raf the report before anything is written:
+
+```
+python3 -I tools/store_screenshots.py /path/to/AppstoreNN
+```
+
+3. With blockers, stop. Raf fixes the exports, then check again. Never build a set that has to be built twice.
+4. With no blockers:
+
+```
+python3 -I tools/store_screenshots.py /path/to/AppstoreNN build
+```
+
+5. Open one finished file and look at it, then tell Raf how many files were written.
+
+### What it writes
+
+Next to `Originals`, under the same names: every screen at its exact size, without the alpha channel (App Store Connect rejects it), and for each iPhone screen a second file `_MediumDisplays` at 1206 x 2622 for the required medium display row. iPad and Duo need one size each.
+
+### Blockers
+
+- a screen missing in one language that another language has
+- a name that does not follow the pattern
+- a size that is not the expected one, or more than one pixel over
+- real transparency
+- a flat grey band at the bottom or right edge, which means the artboard sits off the artwork
+
+Removing the alpha channel and the extra pixel is the normal job and is not reported.
+
+Not covered: the preview videos (886 x 1920, converted by hand in a chat) and the Play Store images.
