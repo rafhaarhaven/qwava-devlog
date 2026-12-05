@@ -115,4 +115,22 @@ Next to `Originals`, under the same names: every screen at its exact size, witho
 
 Removing the alpha channel and the extra pixel is the normal job and is not reported.
 
-Not covered: the preview videos (886 x 1920, converted by hand in a chat) and the Play Store images.
+Not covered: the Play Store images. Check them by hand: 24 bit PNG or JPEG without alpha, the feature graphic exactly 1024 x 500.
+
+## App preview videos (App Store)
+
+Raf records each preview in the Simulator (iPhone 17), one per language. A raw recording is always rejected: it has no audio track, an sRGB colour tag, a variable frame rate and the wrong size. A chat converts it in two passes, decoding to raw video first so the sRGB tag is dropped:
+
+```
+ffmpeg -i IN.mp4 -vf "fps=30,scale=886:1920:flags=lanczos,setsar=1" -pix_fmt yuv420p -f rawvideo - | \
+ffmpeg -f rawvideo -pix_fmt yuv420p -s 886x1920 -r 30 -i - -f lavfi -i anullsrc=r=48000:cl=stereo \
+  -c:v libx264 -preset slow -crf 18 -profile:v high -level 4.0 -pix_fmt yuv420p \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  -c:a aac -b:a 128k -ar 48000 -ac 2 -shortest -movflags +faststart OUT.mp4
+```
+
+Check with `ffprobe`: 886 x 1920, H.264 High, 30 fps constant, bt709, a silent AAC stereo track at 48 kHz, 15 to 30 seconds. Then look at one frame to confirm the language.
+
+- One file serves both Dynamic Island rows.
+- The iPhone Duo takes the same 886 x 1920 file. A Duo recording has a wider shape and can't be used.
+- Name the results `qwava-preview-en.mp4`, `-de`, `-es`, in the release folder.
