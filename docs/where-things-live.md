@@ -23,7 +23,8 @@ The map of documentation locations. This file lists locations only, never conten
 - **Infrastructure and Accounts, what is set up**: the current state behind the app: Firebase plan, budget alert, recovery and backups, rules and sign in methods, API keys, Strato domains and certificates, Apple and Play account status, and what to do when something goes wrong. Never mirrored here; this repo is public.
 - **Personalization Labels**: the tag system, per deck labels and priorities, and the advanced label wishlist.
 - **Store Listings**: what the App Store and Google Play listings say right now, per platform and locale: name, subtitle, keywords, promotional text, descriptions, release notes, screenshot captions, feature graphic. Plus why each piece says what it says and what is still untested. Read before touching any store field.
-- **No-Talk Growth Strategy**: Apple Search Ads and passive growth. Never mirrored here; this repo is public.
+- **No-Talk Growth Strategy**: the live Apple Search Ads setup, what to track, and the standing decisions on paid growth. Rewritten whenever the campaign changes, never added to. Never mirrored here; this repo is public.
+- **Ads reviews, by date**: the dated Apple Search Ads reviews, newest first. Written once each and never edited again; a correction goes in the next review. A child of No-Talk Growth Strategy. Same rule.
 - **Ads chat, how we work**: the handover for the Ads chat: scope, what to read at session start, the review routine and which screenshots to ask for, the standing decision rules, and what has already been tried and failed. A child of No-Talk Growth Strategy. Read at the start of every Ads session. Same rule.
 - **Social Media Strategy**: Instagram cadence and post log. Same rule.
 - **Pitch Deck, read alone version**: the pitch content. Same rule.
