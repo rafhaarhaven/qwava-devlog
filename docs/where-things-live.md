@@ -17,6 +17,7 @@ The map of documentation locations. This file lists locations only, never conten
 - **Connection Rhythm, Evolution**: the relational layer: v1, v2, the person knowledge layer, the prompt slot, the v3 shelf, and every decision with its reasoning.
 - **Your Space, Evolution**: the Your Space tab: sections, placeholder rules, recommendation engine, sync, guardrails.
 - **Natural Reach, Evolution**: the sharing layer: the flow, what it writes, platform differences, expansion candidates.
+- **Gentle Spark, Evolution**: the layer before the send: what a spark is, the shared rules, the four types of sparks, and where each idea stands (the who cards in the Home carousel, the line under the question of the day). Idea stage, nothing built. Read before any work on getting more people to send.
 - **Person Prompt Engine, What Shows When**: the operational record of every suggestion surface about a person: slot priority, ask rules, coordination duties for future surfaces.
 - **Notifications, Evolution**: the notification and nudge model: the three layer settings, the types and their times, the rhythm intervals, the Your Space nudge card rules, scheduling on iOS, the build order. Read before any notification or nudge session.
 - **Analytics Events**: every analytics event, when it fires and its parameters, the same on iOS and Android, plus the opt out switch copy, and the TelemetryDeck dashboards with how to read them and what the data cannot answer yet. Read before touching any analytics code or reading the data.
