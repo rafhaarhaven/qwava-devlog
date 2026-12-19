@@ -63,12 +63,15 @@ The map of documentation locations. This file lists locations only, never conten
 - UI smoke test: `TabSmokeTests.swift` in the `QwavaUITests` target (tabs, plus `testSeeAllPageFitsAfterRotation`, which finds the daily questions See all link by the identifier `dailyArchiveSeeAll`, and `testYourSpaceInAnotherOrderFitsTheScreen`, which passes a reversed order as the launch argument `-qwava_space_order`); the debug only launch switch it uses lives in `UITestMode.swift` (read by `RootView`, `Analytics`, `MyQwavaView`, `SpaceNotificationAskCard`).
 - Your Space section order: `SpaceSection.swift` (the sections, the default order, `SpaceLayout.repaired`, `SpaceLayoutStore` and its sync rule), drawn by `MyQwavaView.swift` (`visibleSections`, `sectionGap`), arranged in `SpaceArrangeView.swift`, synced as `spaceLayout` in `CloudSync.swift`; tests: `SpaceLayoutTests.swift`.
 - Keep or leave question on sign in: `SignInMerge.swift`, called from `CloudSync.signedIn`; tests: `SignInMergeTests.swift`.
+- Sync merge rules, one file per rule, each with its tests: `SavedQuestionsMerge.swift`, `FavoritesMerge.swift`, `SentQuestionsMerge.swift`, `SyncStamps.swift` (follow up and reminder dismissals), `PeopleStore.withoutOrphans`, next to `PlayCountMerge.swift`, `PlayStatsMerge.swift` and `SyncPruning.swift`. The stores only call them. `CloudSync.swift` itself (what loads and uploads when) has no unit tests; its flows are the sync hand tests under Before a release.
+- Reload on coming to the front: `ForegroundRefresh.swift` (10 minute gap), called from `QwavaApp.swift`. The 30 day window for sent questions: `SentWindow.swift`, used by `MyQwavaView.swift` and `SpaceSentView.swift`.
 - Quick Mix choices: saved under `qwava_mix_participants`, `qwava_mix_familiarity` and `qwava_mix_depth` on both platforms (`MixView.swift`, `QuickMixScreen.kt`); Reset settings removes them.
 
 ## Before a release
 
 - **iOS:** run "iOS build and tests" on the Actions tab of qwava-app and wait for the green check.
 - **iOS, by hand in Xcode:** run `TabSmokeTests` (QwavaUITests) on the iPhone SE with iOS 18, the iPhone 17 with iOS 26, the iPhone Duo closed with iOS 27 and an iPad (the rotation tests only count there); all green before the upload.
+- **iOS, sync by hand, iPhone and iPad on one account (about ten minutes):** (1) sign out, play a deck as a guest, sign in: the keep or leave alert appears; (2) sign out, do nothing, sign in: no alert, everything back; (3) signed out, Your Space, Favorites and the saved questions are empty and the section order is the default; (4) airplane mode, heart a question, Sign out: "Sign out without saving?" appears and Cancel keeps everything; (5) on the iPhone unheart a question, remove a deck bookmark and delete one send, then pull down on the iPad: all three gone and they stay gone.
 - **Android:** run "Android build and tests" on the Actions tab of qwava-android and wait for the green check.
 
 ## GitHub checks (qwava-app)
