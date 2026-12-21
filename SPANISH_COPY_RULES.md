@@ -173,6 +173,7 @@ Words that differ by country, and what Qwava says. This list is settled as rows 
 | in a rush | `con prisa` | `a las apuradas` |
 | just, only then | `apenas`, `solo`, `hace un momento` | `recién` in the Rioplatense sense; `recién llegado` and `recién sacado` are fine |
 | to turn around | `cambiar`, `rescatar`, `volcar` | `dar vuelta` |
+| deck | `deck`, `decks`, masculine: `un deck`, `los decks` | `mazo`, `baraja` |
 
 **Home splits three ways**, as in German: `casa` for the place, `en casa` for being there, `hogar` for belonging.
 
@@ -184,9 +185,25 @@ Words that differ by country, and what Qwava says. This list is settled as rows 
 
 ## Loanwords
 
-Keep the English word when Spanish speakers everywhere actually say it: **podcast, startup, app, look, selfie, brunch, hobby, playlist**.
+Keep the English word when Spanish speakers everywhere actually say it: **podcast, startup, app, look, selfie, brunch, hobby, playlist**. `deck` stays English too, because it is Qwava's own word and matches the store texts.
 
 Translate when an everyday Spanish word exists: `reunión`, `correo` or `mensaje`, `fin de semana`, `equipo`, `viaje`. Reaching for English where Spanish has a good word makes the app sound like a translation.
+
+## UI strings
+
+**`Localizable.xcstrings` in `qwava-app` is the truth for every string in the app.** Raf edits it by hand, so CSVs from earlier handovers are out of date. Before writing a new string, look up its neighbors there in all three languages, and read the Swift file of the screen when the text depends on what sits around it.
+
+Settled wording:
+
+- **Your Space** is `Tu espacio`, on the page and in its settings. The settings heading "Your page" is `Tu espacio` too, and "Arrange your page" is `Ordena tu espacio`.
+- **Closeness and familiarity** are both `confianza`. The heading or question above names it, so the options stay short:
+  - Person page (`¿Cuánta confianza se tienen?`): `Aún poca`, `Algo`, `Mucha`
+  - Quick Mix and watch: `Poca`, `Bastante`, `Mucha`
+  - Filters: `Poca`, `Algo`, `Mucha`
+  - The lowercase keys sit inside a sentence and keep the full phrase: `aún poca confianza`, `algo de confianza`, `mucha confianza`.
+- **When you last talked** (`¿Cuándo hablaron por última vez?`): `Hace mucho`, `Hace semanas`, `Hace poco`. Every option has to work as a spoken answer to the question above it.
+- **"Saved" belongs to the heart**, in every language: saved questions, `gespeicherte Fragen`, `preguntas guardadas`. "Favorites" means decks, so never use it for questions. Saving a question as an image uses the download words: Download, `Herunterladen`, `Descargar`.
+- **Onboarding slide 1** is `Decks para cada ocasión.` The headline has to fit on one line on an iPhone 15.
 
 ## Banned words
 
