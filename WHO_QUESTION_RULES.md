@@ -108,6 +108,7 @@ Run it on every new who question before anything is shown:
 5. Ids in the right format and continuing in order.
 6. Shape values from the list above, and the shape mix per deck. `requires` empty or a key from the list.
 7. German and Spanish: the same form checks, plus one `¿` and one `?` in Spanish, accents on question words, the banned words, and the regional and gender watch lists from the Spanish rules.
+8. The widest word in every language, by the player width rule in `GERMAN_COPY_RULES.md`: never over 327 points, a second look above 315. This check was missing for the first pool, and eight words had to be fixed afterwards.
 
 ## Working style
 
