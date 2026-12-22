@@ -55,6 +55,8 @@ Added 22 December 2026. Raf's example: he has no siblings, so a question about s
 - Tag while writing, when it is clear what the question assumes. Tagging later means rereading the whole pool in three languages.
 - The apps do nothing with the key yet. Until they do, a tagged question is not shown to anyone, so nobody gets a question they cannot answer.
 - This is for a single question. When a whole deck only fits some users (the solo founder deck), no key is needed per question: the planned "not for me" tap on the card hides that deck's who questions. That rule lives in the app and is defined in a Development chat; the idea is on the Gentle Spark page.
+- Sibling Stories (`siblings`) is the one deck where every question carries a key, because every question needs a sibling. Its lines never say "which of your siblings", since many people have only one.
+- First Date gets no who questions: they would bring up a date, a crush or a former partner (rule 7).
 - Keep tagged questions the exception. A deck's set must still work without them.
 
 ## Languages
