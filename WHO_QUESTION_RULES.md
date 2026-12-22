@@ -48,7 +48,13 @@ A set of 10 uses at least five shapes, and no shape more than three times. A new
 
 ## Languages
 
-English first, for all decks. German and Spanish follow in a second pass, by their own rules files. "Who" stays gender neutral in both (`wer`, `quién`), but adjectives about the user still follow the gender rules.
+All three languages are written in the same step, deck by deck (decided 22 December 2026, after a test with Years Apart; before that the plan was English first). A who question without its German and Spanish is not done; set `de_status` and `es_status` to `done`.
+
+- German and Spanish follow their own rules files. They are written from the English, for the same face, not word for word: the warm detail has to survive.
+- "Who" is gender neutral in both, but it changes form: `wer`, `wen`, `wem`, `wessen` in German; `quién`, `a quién`, `con quién`, `de quién` in Spanish. Adjectives about the user still follow the gender rules.
+- Length: never over 86. The German and Spanish library averages (59.5 and 61.0 in December 2026) are the aim; a line may run longer when the meaning needs it.
+- Vary the opening inside a set in every language. English "comes to mind" twice became `Wer fällt dir ein` and `An wen denkst du`, `¿Quién te viene a la mente` and `¿En quién piensas`.
+- Raf reads all three languages and judges the tone by ear. The script cannot check whether a line sounds like a person.
 
 ## Where the content lives
 
@@ -76,6 +82,7 @@ Run it on every new who question before anything is shown:
 4. Duplicates against all of `questions.json` and against every who question already written.
 5. Ids in the right format and continuing in order.
 6. Shape values from the list above, and the shape mix per deck.
+7. German and Spanish: the same form checks, plus one `¿` and one `?` in Spanish, accents on question words, the banned words, and the regional and gender watch lists from the Spanish rules.
 
 ## Working style
 
