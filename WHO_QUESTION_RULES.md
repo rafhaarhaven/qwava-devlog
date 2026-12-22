@@ -26,7 +26,7 @@ Who questions belong to Gentle Spark, the layer that gives the user a small trig
 5. **The answer is always a person.** Never a place, a thing or a story.
 6. **About them, never about what the user did not do.** No "haven't", "forgot", "lost touch", "should", "meant to". This is the guilt line.
 7. **A person the user can still write to.** Avoid prompts that mostly bring up someone who has died (grandparents, "who taught you...") or a former partner ("first crush"). A warm memory with nobody to send to does not end in a send.
-8. **Almost everyone has an answer.** Nothing that needs children, a partner, siblings or a certain job, unless the deck itself is about that.
+8. **Almost everyone has an answer.** Most of the pool works for anyone. A question that needs something not everyone has (siblings, children, a partner, a pet, a sport) is allowed, but it must carry a key in the `requires` column. See "Requirements" below.
 9. **Stands alone.** It works without the deck name next to it, so the same pool can feed other places later.
 10. **Mixed shapes inside a set.** See the shapes below. Five questions of the same shape feel like one question.
 11. **Check shapes across the whole pool too.** The same opening in many decks ("Who did you last ... with?") reads like a formula.
@@ -46,6 +46,17 @@ Each shape finds a different person. The value goes in the `shape` column.
 
 A set of 10 uses at least five shapes, and no shape more than three times. A new shape is fine when a question fits none of these; add it here first.
 
+## Requirements
+
+Added 22 December 2026. Raf's example: he has no siblings, so a question about siblings brings nobody to mind and should never reach him.
+
+- `requires` holds one short key when a question only works for users who have or do a certain thing. Empty means anyone can answer.
+- Starting list of keys: `siblings`, `children`, `partner`, `pet`, `plays_sport`. Add a key here before using a new one.
+- Tag while writing, when it is clear what the question assumes. Tagging later means rereading the whole pool in three languages.
+- The apps do nothing with the key yet. Until they do, a tagged question is not shown to anyone, so nobody gets a question they cannot answer.
+- This is for a single question. When a whole deck only fits some users (the solo founder deck), no key is needed per question: the planned "not for me" tap on the card hides that deck's who questions. That rule lives in the app and is defined in a Development chat; the idea is on the Gentle Spark page.
+- Keep tagged questions the exception. A deck's set must still work without them.
+
 ## Languages
 
 All three languages are written in the same step, deck by deck (decided 22 December 2026, after a test with Years Apart; before that the plan was English first). A who question without its German and Spanish is not done; set `de_status` and `es_status` to `done`.
@@ -60,15 +71,16 @@ All three languages are written in the same step, deck by deck (decided 22 Decem
 
 A tab `who_questions` in the content Google sheet, with these columns in this order:
 
-`who_id, deck_key, text, shape, text_de, text_es, de_status, es_status`
+`who_id, deck_key, text, shape, text_de, text_es, de_status, es_status, requires`
 
 - `who_id` is `who_<deck_key>_<number>`, two digits (`who_years_01`). Continue from the deck's highest number. Never renumber or reuse an id; the apps remember which ones a user has seen.
 - `deck_key` is the same key as in every other sheet.
 - `de_status` and `es_status` are `done` once that language is written.
+- `requires` is empty for most rows. See "Requirements" below.
 - Rows are grouped by deck, in deck number order, and by id inside a deck. The apps find rows by `deck_key`, so the order is only for reading the sheet.
 - Left out on purpose: a paired deck question (the app can pick one from the deck) and any display numbers (those are rules in code).
 
-The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text` and `shape`. `tools/build_content.py` does not build these yet; adding the tab to the script (build, and checks for dashes, duplicate ids, unknown deck keys, unknown shapes, missing translations) comes before the first export.
+The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text`, `shape` and `requires`. `tools/build_content.py` does not build these yet; adding the tab to the script (build, and checks for dashes, duplicate ids, unknown deck keys, unknown shapes, unknown `requires` keys, missing translations) comes before the first export.
 
 Claude never edits the sheet. Claude delivers CSV rows in the column order above, Raf pastes them and sends the export back for a check.
 
@@ -81,7 +93,7 @@ Run it on every new who question before anything is shown:
 3. Banned words.
 4. Duplicates against all of `questions.json` and against every who question already written.
 5. Ids in the right format and continuing in order.
-6. Shape values from the list above, and the shape mix per deck.
+6. Shape values from the list above, and the shape mix per deck. `requires` empty or a key from the list.
 7. German and Spanish: the same form checks, plus one `¿` and one `?` in Spanish, accents on question words, the banned words, and the regional and gender watch lists from the Spanish rules.
 
 ## Working style
