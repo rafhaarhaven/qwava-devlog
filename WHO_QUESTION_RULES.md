@@ -93,7 +93,7 @@ A tab `who_questions` in the content Google sheet, with these columns in this or
 - Rows are grouped by deck, in deck number order, and by id inside a deck. The apps find rows by `deck_key`, so the order is only for reading the sheet.
 - Left out on purpose: a paired deck question (the app can pick one from the deck) and any display numbers (those are rules in code).
 
-The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text`, `shape` and `requires`. `tools/build_content.py` does not build these yet; adding the tab to the script (build, and checks for dashes, duplicate ids, unknown deck keys, unknown shapes, unknown `requires` keys, missing translations) comes before the first export.
+The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text`, `shape` and `requires`. `tools/build_content.py` builds and checks them when `who_questions.csv` is in the CSV folder (since 22 December 2026, see `tools/README.md`). A new `shape` or `requires` value has to be added to the `ALLOWED` list in that script too. The apps do not load the files yet; that is work for a Development chat.
 
 Claude never edits the sheet. Claude delivers CSV rows in the column order above, Raf pastes them and sends the export back for a check. One CSV per batch of four decks, named after the deck numbers (`who_questions_29_to_32.csv`), rows in deck order. No header row: the file holds only the rows, ready to paste under the last row of the tab.
 

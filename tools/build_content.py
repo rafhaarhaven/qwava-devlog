@@ -4,7 +4,9 @@
 Usage: python3 build_content.py CSV_DIR OUT_DIR LIVE_DIR
 
 CSV_DIR holds the seven sheet exports: decks, deck_filters, deck_labels,
-questions, follow_ups, messages, decksfav (each NAME.csv).
+questions, follow_ups, messages, decksfav (each NAME.csv). An eighth export,
+who_questions, is optional: with it the who_questions files are built too,
+without it everything else is built exactly as before.
 OUT_DIR receives the English files and their de_ and es_ twins, in the exact
 format the apps load (json, 1 space indent, UTF-8, trailing newline).
 The es_ (Spanish) twins are built only when the questions sheet has a
@@ -49,6 +51,11 @@ QUESTION_KEYS = ["deck_key", "deck_name", "question_id", "question", "note", "de
                  "widget_eligible", "closeness", "group_only"]
 FOLLOW_UP_KEYS = ["tier", "deck_key", "question_id", "followup_id", "text", "depth", "vibe"]
 MESSAGE_KEYS = ["message_id", "recency", "closeness", "component", "text"]
+WHO_KEYS = ["who_id", "deck_key", "text", "shape", "requires"]
+
+
+def has_csv(csv_dir, name):
+    return os.path.exists(os.path.join(csv_dir, name + ".csv"))
 
 
 def pick(row, keys):
@@ -115,6 +122,9 @@ def build(csv_dir, out_dir):
     write_json(out_dir, "questions", [pick(r, QUESTION_KEYS) for r in questions])
     write_json(out_dir, "follow_ups", [pick(r, FOLLOW_UP_KEYS) for r in follow_ups])
     write_json(out_dir, "messages", [pick(r, MESSAGE_KEYS) for r in messages])
+    who = read_csv(csv_dir, "who_questions") if has_csv(csv_dir, "who_questions") else None
+    if who is not None:
+        write_json(out_dir, "who_questions", [pick(r, WHO_KEYS) for r in who])
 
     for code, _ in langs:
         p = code + "_"
@@ -132,6 +142,9 @@ def build(csv_dir, out_dir):
                    [localized(r, FOLLOW_UP_KEYS, {"text": "text_" + code}) for r in follow_ups])
         write_json(out_dir, p + "messages",
                    [localized(r, MESSAGE_KEYS, {"text": "text_" + code}) for r in messages])
+        if who is not None:
+            write_json(out_dir, p + "who_questions",
+                       [localized(r, WHO_KEYS, {"text": "text_" + code}) for r in who])
 
 
 # ---------------------------------------------------------------- checks
@@ -151,10 +164,14 @@ ALLOWED = {
     "recency": {"long_ago", "few_weeks", "ongoing", "same_day"},
     "msg_closeness": {"acquaintance", "familiar", "close"},
     "component": {"intro", "greeting", "softener", "app_line", "catchup_cta"},
+    # who questions: see WHO_QUESTION_RULES.md, add a new value there first
+    "shape": {"last", "first", "still", "would", "trigger", "only", "gave"},
+    "requires": {"", "siblings", "children", "partner", "pet", "plays_sport"},
 }
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
 DASH = re.compile(r"[-–—]")
 WIDGET_MAX = 78
+WHO_MAX = 86
 
 
 def read_live(live_dir, name):
@@ -312,6 +329,42 @@ def check(csv_dir, live_dir):
         if DASH.search(r["text"]):
             W(f"{where}: dash in text: {r['text']}")
 
+    # who questions (optional sheet)
+    if has_csv(csv_dir, "who_questions"):
+        who = read_csv(csv_dir, "who_questions")
+        dupes(who, "who_id", "who_questions")
+        cols = ["text"] + ["text_" + c for c in codes]
+        required(who, ["who_id", "deck_key", "shape"] + cols, "who_questions", "who_id")
+        for c in cols:
+            seen = {}
+            for r in who:
+                text = r[c].strip().lower()
+                if text and text in seen:
+                    B(f"who_questions '{r['who_id']}': same {c} as '{seen[text]}'")
+                seen.setdefault(text, r["who_id"])
+        for r in who:
+            where = f"who_questions '{r['who_id']}'"
+            if r["deck_key"] not in deck_set:
+                B(f"{where}: deck '{r['deck_key']}' does not exist")
+            if not re.fullmatch(r"who_" + re.escape(r["deck_key"]) + r"_\d{2,}", r["who_id"]):
+                B(f"{where}: id is not who_{r['deck_key']}_ plus a number")
+            allowed(r["shape"], "shape", where)
+            allowed(r["requires"], "requires", where)
+            for c in cols:
+                if DASH.search(r[c]):
+                    B(f"{where}: dash in {c}: {r[c]}")
+                if r[c].strip() and (r[c] != r[c].strip() or not r[c].endswith("?") or r[c].count("?") != 1):
+                    B(f"{where}: {c} does not end with one question mark: {r[c]}")
+                if c == "text_es" and r[c].strip() and (r[c].count("¿") != 1):
+                    B(f"{where}: {c} needs one opening ¿: {r[c]}")
+                if len(r[c]) > WHO_MAX:
+                    W(f"{where}: {c} is {len(r[c])} characters, over {WHO_MAX}")
+            for c in codes:
+                if r[c + "_status"] != "done":
+                    W(f"{where}: {names[c]} status is '{r[c + '_status'] or 'empty'}', not done")
+    elif read_live(live_dir, "who_questions") is not None:
+        W("who_questions.csv is missing: the who_questions files are not built this time")
+
     # new questions against the averages
     live = read_live(live_dir, "questions") or []
     live_ids = {q["question_id"] for q in live}
@@ -357,6 +410,7 @@ REPORT_FILES = [  # (file, id field, what to call it)
     ("questions", "question_id", "question"),
     ("follow_ups", "followup_id", "follow up"),
     ("messages", "message_id", "message"),
+    ("who_questions", "who_id", "who question"),
 ]
 LANGS = [("", "English")] + [(code + "_", name) for code, name in ALL_LANGS]
 

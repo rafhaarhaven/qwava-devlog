@@ -15,12 +15,13 @@ One CSV per sheet tab, exported as it is, with these names:
 - `follow_ups.csv`
 - `messages.csv`
 - `decksfav.csv`
+- `who_questions.csv` (optional: without it the who question files are not built and everything else is built as before)
 
 German and Spanish live in the same sheets, in the `_de` and `_es` columns. Any column named `FIELD_de` or `FIELD_es` is used for that field in the German or Spanish file. Spanish is built only once the questions sheet has a `question_es` column; without it the build is English and German exactly as before.
 
 ### How a chat runs it
 
-1. Put the seven CSVs in one folder, for example `csv/`.
+1. Put the CSVs in one folder, for example `csv/`.
 2. Have a read only clone of the iOS repo (`qwava-app`); the live files are in `Qwava/Qwava/`.
 3. Run:
 
@@ -34,7 +35,7 @@ The live folder is the last state pushed to GitHub. If Raf has content in Xcode 
 
 ### What it builds
 
-`decks`, `decksfav`, `deck_filters`, `deck_labels`, `questions`, `follow_ups`, `messages`, and the `de_` and `es_` twin of each except `deck_filters`. In `es_questions` and `de_questions`, `deck_name` is the translated deck title. Same format as the live files: json, 1 space indent, UTF 8, trailing newline. On the November 2026 sheets it rebuilt all 13 live files byte for byte.
+`decks`, `decksfav`, `deck_filters`, `deck_labels`, `questions`, `follow_ups`, `messages`, `who_questions` (when its CSV is there), and the `de_` and `es_` twin of each except `deck_filters`. In `es_questions` and `de_questions`, `deck_name` is the translated deck title. Same format as the live files: json, 1 space indent, UTF 8, trailing newline. On the November 2026 sheets it rebuilt all 13 live files byte for byte.
 
 Not built here: `person_matching.json` (written by hand; the script only checks its deck keys).
 
@@ -49,6 +50,7 @@ Blockers stop the build and nothing is written. Fix them in the sheet and export
 - a question, follow up or person matching entry pointing to a deck or question that does not exist
 - values outside the allowed lists (depth, vibe, audience, closeness, category, recommend, tier, message fields)
 - follow up ids not starting with `fu_`
+- who questions: a duplicate id or text, an id that is not `who_<deck_key>_<number>`, a deck that does not exist, a missing translation, a `shape` or `requires` value outside the list, a dash, a text without exactly one question mark at the end (Spanish also one `¿`)
 - dashes in questions and follow ups (every language) and in German and Spanish messages
 
 Warnings are listed, the build goes ahead, and Raf decides:
@@ -59,6 +61,10 @@ Warnings are listed, the build goes ahead, and Raf decides:
 - German or Spanish status (`de_status`, `es_status`) not `done`
 - dashes in English share messages
 - a decksfav colour that is not a code (it uses `white`)
+- who questions over 86 characters, or with a German or Spanish status not `done`
+- `who_questions.csv` missing although the live folder has the file
+
+Not checked here: word width in who questions. It needs the app font, so the chat that writes them checks it (`WHO_QUESTION_RULES.md`).
 
 ### Change report
 
