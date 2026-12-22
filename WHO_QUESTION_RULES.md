@@ -1,0 +1,84 @@
+# Qwava Who Question Rules
+
+The single source of truth for writing who questions. Read this before writing or editing any of them. It sits alongside `QUESTION_WRITING_RULES.md`, `GERMAN_COPY_RULES.md` and `SPANISH_COPY_RULES.md`, which still apply: this file only records what is different. A chat that has read these files needs no handover.
+
+Started 22 December 2026, with the first set (Years Apart). The rules grow with the work: every rule added and every trap caught goes in here.
+
+## What a who question is
+
+A prompt that brings one person to mind. It is not a conversation question: nobody answers it out loud. The user reads it, a face comes up, and the next step is a question from a deck sent to that person.
+
+Who questions belong to Gentle Spark, the layer that gives the user a small trigger before a send. Their first place is the who cards in the Home carousel. Where they show, how often, and what the card looks like are product decisions and live on the Notion page "Gentle Spark, Evolution". This file is about the text only.
+
+## The pool
+
+- Every who question belongs to one deck and is about people related to that deck's theme.
+- 5 per deck to start. Decks that carry more go to 10 or 15. Years Apart, Weeks Apart and Still Close are expected to reach 15.
+- Some decks will stay at 5, and a deck about the user alone may get none. A weak who question teaches people to swipe past all of them, so no filler.
+- The pool has to be big enough to rotate for about a year.
+
+## The rules
+
+1. **Always a positive memory.** The person comes up through a good moment, never through a loss, a fight or something left undone.
+2. **Fits its deck.** The person is related to the deck's theme.
+3. **Reconnecting is welcome.** A who question may bring up someone the user would like back in their life.
+4. **One face, not a category.** A concrete moment ("stayed out way longer than planned") brings up one person. "A friend you miss" brings up nobody, or guilt.
+5. **The answer is always a person.** Never a place, a thing or a story.
+6. **About them, never about what the user did not do.** No "haven't", "forgot", "lost touch", "should", "meant to". This is the guilt line.
+7. **A person the user can still write to.** Avoid prompts that mostly bring up someone who has died (grandparents, "who taught you...") or a former partner ("first crush"). A warm memory with nobody to send to does not end in a send.
+8. **Almost everyone has an answer.** Nothing that needs children, a partner, siblings or a certain job, unless the deck itself is about that.
+9. **Stands alone.** It works without the deck name next to it, so the same pool can feed other places later.
+10. **Mixed shapes inside a set.** See the shapes below. Five questions of the same shape feel like one question.
+11. **Check shapes across the whole pool too.** The same opening in many decks ("Who did you last ... with?") reads like a formula.
+12. **Same craft as the deck questions.** Written for the ear, at or below the current library average length (recomputed by script from `questions.json`, 64.5 in December 2026), never over 86 characters, one sentence, one question mark, no dashes, straight apostrophes, no banned words, no duplicate of an existing question.
+
+## The shapes
+
+Each shape finds a different person. The value goes in the `shape` column.
+
+- `last`: the last time something happened. "Who did you last hug hello after years of not seeing each other?"
+- `first`: who was there first, or always. "Who did you love seeing every day ten years ago?"
+- `still`: who is still there. "Who could you call after years and pick up where you left off?"
+- `would`: who you would love to see, call or meet. "Who would you love to run into by accident this week?"
+- `trigger`: something brings them to mind. "Who comes to mind when you scroll way back in your photos?"
+- `only`: the one person who knows or does a certain thing. "Who knows a version of you that nobody around you now has met?"
+- `gave`: what someone gave you just by being there. "Who made an ordinary year one of your favorites?"
+
+A set of 10 uses at least five shapes, and no shape more than three times. A new shape is fine when a question fits none of these; add it here first.
+
+## Languages
+
+English first, for all decks. German and Spanish follow in a second pass, by their own rules files. "Who" stays gender neutral in both (`wer`, `quién`), but adjectives about the user still follow the gender rules.
+
+## Where the content lives
+
+A tab `who_questions` in the content Google sheet, with these columns in this order:
+
+`who_id, deck_key, text, shape, text_de, text_es, de_status, es_status`
+
+- `who_id` is `who_<deck_key>_<number>`, two digits (`who_years_01`). Continue from the deck's highest number. Never renumber or reuse an id; the apps remember which ones a user has seen.
+- `deck_key` is the same key as in every other sheet.
+- `de_status` and `es_status` are `done` once that language is written.
+- Rows are grouped by deck, in deck number order, and by id inside a deck. The apps find rows by `deck_key`, so the order is only for reading the sheet.
+- Left out on purpose: a paired deck question (the app can pick one from the deck) and any display numbers (those are rules in code).
+
+The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text` and `shape`. `tools/build_content.py` does not build these yet; adding the tab to the script (build, and checks for dashes, duplicate ids, unknown deck keys, unknown shapes, missing translations) comes before the first export.
+
+Claude never edits the sheet. Claude delivers CSV rows in the column order above, Raf pastes them and sends the export back for a check.
+
+## The script check
+
+Run it on every new who question before anything is shown:
+
+1. Length against the current library average and the 86 ceiling.
+2. One question mark at the end, no dashes, no curly quotes, no double spaces.
+3. Banned words.
+4. Duplicates against all of `questions.json` and against every who question already written.
+5. Ids in the right format and continuing in order.
+6. Shape values from the list above, and the shape mix per deck.
+
+## Working style
+
+- Present a deck's set in the chat first, then deliver the CSV once Raf agrees.
+- Say which questions you doubt and why.
+- Work deck by deck.
