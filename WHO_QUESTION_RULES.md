@@ -82,7 +82,7 @@ A tab `who_questions` in the content Google sheet, with these columns in this or
 
 The apps will read `who_questions.json`, `de_who_questions.json` and `es_who_questions.json`, each row with `who_id`, `deck_key`, `text`, `shape` and `requires`. `tools/build_content.py` does not build these yet; adding the tab to the script (build, and checks for dashes, duplicate ids, unknown deck keys, unknown shapes, unknown `requires` keys, missing translations) comes before the first export.
 
-Claude never edits the sheet. Claude delivers CSV rows in the column order above, Raf pastes them and sends the export back for a check. One CSV per deck, named `who_questions_<deck_key>.csv` (for example `who_questions_weeks.csv`), so a new file never replaces an earlier deck. No header row: the file holds only the rows, ready to paste under the last row of the tab.
+Claude never edits the sheet. Claude delivers CSV rows in the column order above, Raf pastes them and sends the export back for a check. One CSV per batch of four decks, named after the deck numbers (`who_questions_29_to_32.csv`), rows in deck order. No header row: the file holds only the rows, ready to paste under the last row of the tab.
 
 ## The script check
 
