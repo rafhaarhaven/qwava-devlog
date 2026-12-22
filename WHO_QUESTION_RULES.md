@@ -13,8 +13,10 @@ Who questions belong to Gentle Spark, the layer that gives the user a small trig
 ## The pool
 
 - Every who question belongs to one deck and is about people related to that deck's theme.
-- 5 per deck to start. Decks that carry more go to 10 or 15. Years Apart, Weeks Apart and Still Close are expected to reach 15.
-- Some decks will stay at 5, and a deck about the user alone may get none. A weak who question teaches people to swipe past all of them, so no filler.
+- State on 22 December 2026: the first pool is complete, 461 questions for 64 of the 65 decks, in all three languages. First Date has none on purpose.
+- Size per deck: 15 for the five reconnecting decks (Weeks Apart, Years Apart, Back Again, Still Close, Old Classmates), 10 where a theme brings up many people, 5 to 8 for most. Unwritten Rules (3), Good Nights (4) and No Right Words (4) stay below 5.
+- A weak who question teaches people to swipe past all of them, so no filler. A small set is better than a padded one.
+- A new deck gets its who questions together with its other content, 5 or more where the theme carries them.
 - The pool has to be big enough to rotate for about a year.
 
 ## The rules
@@ -29,7 +31,7 @@ Who questions belong to Gentle Spark, the layer that gives the user a small trig
 8. **Almost everyone has an answer.** Most of the pool works for anyone. A question that needs something not everyone has (siblings, children, a partner, a pet, a sport) is allowed, but it must carry a key in the `requires` column. See "Requirements" below.
 9. **Stands alone.** It works without the deck name next to it, so the same pool can feed other places later.
 10. **Mixed shapes inside a set.** See the shapes below. Five questions of the same shape feel like one question.
-11. **Check shapes across the whole pool too.** The same opening in many decks ("Who did you last ... with?") reads like a formula.
+11. **Check shapes across the whole pool too.** The same opening in many decks reads like a formula. "Who did you last" (42), "Who would you love" (31), "Who do you want" (22) and "Who comes to mind" (15) are the most used in the first pool; prefer other openings for new ones. Two questions may share a sentence pattern when they ask about something different (Raf: "strong" and "generous" are two different qualities).
 12. **Same craft as the deck questions.** Written for the ear, at or below the current library average length (recomputed by script from `questions.json`, 64.5 in December 2026), never over 86 characters, one sentence, one question mark, no dashes, straight apostrophes, no banned words, no duplicate of an existing question.
 
 ## The shapes
@@ -45,6 +47,15 @@ Each shape finds a different person. The value goes in the `shape` column.
 - `gave`: what someone gave you just by being there. "Who made an ordinary year one of your favorites?"
 
 A set of 10 uses at least five shapes, and no shape more than three times. A new shape is fine when a question fits none of these; add it here first.
+
+## Traps from the first pool
+
+- **Songs, sleep, good morning messages and dates** pull towards a partner or a former partner. Turn the scene towards friends: dancing, sleepovers, a concert ticket.
+- **Recipes, old photos, gifts and family tables** can bring up someone who has died. Prefer the present tense ("who do you call when", "who still").
+- **Hard topics** (Real Resilience, Shared Struggles, No Right Words): the line is about the person who helped or could use a kind word, never about what happened.
+- **Work decks:** the colleague, never the job itself.
+- **Gendered nouns in German and Spanish** (friend, colleague, classmate, best friend): rewrite with "who", "from an old job", "from school" or "friendship".
+- **Spanish regional double meanings:** `desde la otra acera` is slang in Spain; use `desde el otro lado de la calle`.
 
 ## Requirements
 
