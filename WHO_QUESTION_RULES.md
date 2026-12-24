@@ -13,8 +13,8 @@ Who questions belong to Gentle Spark, the layer that gives the user a small trig
 ## The pool
 
 - Every who question belongs to one deck and is about people related to that deck's theme.
-- State on 24 December 2026: 592 questions for 64 of the 65 decks, in all three languages. The first pool (22 December) had 461; a second pass on 24 December added 131 across 58 decks, most of all to the small ones. First Date has none on purpose.
-- Size per deck: 15 for the five reconnecting decks (Weeks Apart, Years Apart, Back Again, Still Close, Old Classmates), 10 to 13 where a theme brings up many people, 7 to 9 for most. No deck with who questions has fewer than 6; Unwritten Rules, Good Nights and No Right Words have 6.
+- State on 24 December 2026: 606 questions for 64 of the 65 decks, in all three languages. The first pool (22 December) had 461; a second pass on 24 December added 145 across 58 decks, most of all to the small ones. First Date has none on purpose.
+- Size per deck: 15 for the five reconnecting decks (Weeks Apart, Years Apart, Back Again, Still Close, Old Classmates), 10 to 13 where a theme brings up many people, 8 to 10 for most. No deck with who questions has fewer than 6; Unwritten Rules, Good Nights and No Right Words have 6.
 - Why the small decks were filled up: a sent or "Not for me" question is retired for good, so a deck with 3 to 5 runs dry first.
 - A weak who question teaches people to swipe past all of them, so no filler. A small set is better than a padded one.
 - A new deck gets its who questions together with its other content, 5 or more where the theme carries them.
