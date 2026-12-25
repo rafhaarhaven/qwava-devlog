@@ -57,6 +57,7 @@ The front color is the calm base; all decks should feel like one family. Check e
 - No exceptions: every deck is inside every range. A new or changed color has to pass all of them before Raf sees it.
 - Front, hue: comes from a main color of the deck image, never from a small detail and never from a formula. If the image has no free main color, say so.
 - No two fronts look alike. Color distance (CIEDE2000): below 4 is almost the same, 4 to 6 is similar, above 6 is clearly different. With every option, name the nearest deck and its distance; a change must not create a pair below 4.
+- Aim for more than 6 while there is room. 4 to 6 is allowed when the nearest deck and its distance are named. The distance counts lightness and saturation as well as hue, so when a hue is taken, move the lightness or the saturation first. Rough room inside the ranges: about 110 colors at a distance of 6, about 280 at 4, so with many more decks 6 cannot hold for every pair.
 - Back (`explanation_background_color`): the front mixed with 27 percent black, each RGB channel times 0.73. Accepted range 22 to 32 percent.
 - Outline (`card_outline_color`): the front mixed with white until it is 20 steps lighter in L*. Accepted range 18 to 22.
 - When a front changes, back and outline are recalculated with it, and Raf gets all three values together.
