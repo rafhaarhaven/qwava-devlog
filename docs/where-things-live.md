@@ -102,5 +102,6 @@ The map of documentation locations. This file lists locations only, never conten
 - `WHO_QUESTION_RULES.md`: the rules for who questions (Gentle Spark): what they are, the writing rules, the shapes, the sheet tab and the delivery format. Read before writing any who question.
 - `tools/build_content.py`: builds the content files from the sheet exports, checks them and reports what changed. How to run it is in `tools/README.md`. Every content export runs it.
 - `tools/store_screenshots.py`: checks the App Store screenshot exports of a release and writes the upload files (both iPhone sizes, iPad, iPhone Duo, no alpha). How to run it is in `tools/README.md`. Check and report first, then build.
+- `tools/check_deck_colors.py`: measures the deck colors in a `decks` export against the "Deck colors" rules in `DECK_COPY_RULES.md`. Run it on every color change: `python3 -I tools/check_deck_colors.py decks.csv`.
 - The README holds the devlog rules.
 
