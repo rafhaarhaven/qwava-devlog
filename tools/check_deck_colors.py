@@ -47,7 +47,7 @@ for r in sorted(rows, key=lambda r: contrast(r[FRONT])):
     elif c < 4.45: note.append("lighter than 4.5")
     elif c > 8.05: note.append("darker than 8")
     if not 29.5 <= s <= 70.5: note.append("SATURATION OUTSIDE 30 to 70")
-    if v > 55: note.append("strength over 55 (not a rule yet)")
+    if v > 55.5: note.append("STRENGTH OVER 55")
     print(f'{r["number"]} {r["title"]:<20} {h.upper()}  {c:4.1f}  {s:3.0f}  {v:3.0f}  {", ".join(note)}')
 print("\nBack: share of black against the front, rule 22 to 32 percent")
 bad = [(r["number"], round(k)) for r in rows for k in [100*(1 - sum(rgb(r[BACK]))/sum(rgb(r[FRONT])))] if not 21.5 <= k <= 32.5]

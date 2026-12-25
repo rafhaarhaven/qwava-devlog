@@ -52,14 +52,17 @@ No hyphens and no em dashes in any deck text or label. Use commas, or reword.
 The front color is the calm base; all decks should feel like one family. Check every new or changed color with `python3 -I tools/check_deck_colors.py decks.csv` before presenting it.
 
 - Front (`card_background_color`), light: contrast with white from 4.2 to 9.5 for existing decks. New decks: 4.5 to 8.
-- Front, saturation: S in HSB from 30 to 70. Accepted exceptions: Future Me (78) and Play & Nostalgia (77).
+- Front, saturation: S in HSB from 30 to 70.
+- Front, visible strength: chroma in Lab (root of a² + b²) not above 55. S in HSB misses it: magenta with S 70 looks far stronger than brown or teal with S 70.
+- No exceptions: every deck is inside every range. A new or changed color has to pass all of them before Raf sees it.
 - Front, hue: comes from a main color of the deck image, never from a small detail and never from a formula. If the image has no free main color, say so.
-- No two fronts look alike. Color distance (CIEDE2000): below 4 is almost the same, above 6 is clearly different.
+- No two fronts look alike. Color distance (CIEDE2000): below 4 is almost the same, 4 to 6 is similar, above 6 is clearly different. With every option, name the nearest deck and its distance; a change must not create a pair below 4.
 - Back (`explanation_background_color`): the front mixed with 27 percent black, each RGB channel times 0.73. Accepted range 22 to 32 percent.
 - Outline (`card_outline_color`): the front mixed with white until it is 20 steps lighter in L*. Accepted range 18 to 22.
 - When a front changes, back and outline are recalculated with it, and Raf gets all three values together.
 - When a range changes, decks move in proportion to how far out they are. Never push them all to the same edge value.
 - Show colors on the card with the real image, old next to new, with the hex. Raf tests them in Figma before the CSV is made.
+- The last agreed colors of all decks are in `tools/deck_colors_snapshot.csv` (number, title, back, front, outline). Compare a new export with it first, and replace it whenever Raf confirms new values in the sheet.
 
 ## deck_key naming
 
