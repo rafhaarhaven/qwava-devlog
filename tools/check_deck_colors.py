@@ -43,8 +43,7 @@ print(len(rows), "decks")
 print("\nAll fronts, lightest first: contrast, saturation, strength")
 for r in sorted(rows, key=lambda r: contrast(r[FRONT])):
     h = r[FRONT]; c, s, v = contrast(h), sat(h), strength(h); note = []
-    if not 4.15 <= c <= 9.55: note.append("LIGHT OUTSIDE 4.2 to 9.5")
-    elif c < 4.45: note.append("lighter than 4.5")
+    if not 4.55 <= c <= 9.55: note.append("LIGHT OUTSIDE 4.6 to 9.5")
     elif c > 8.05: note.append("darker than 8")
     if not 29.5 <= s <= 70.5: note.append("SATURATION OUTSIDE 30 to 70")
     if v > 55.5: note.append("STRENGTH OVER 55")
