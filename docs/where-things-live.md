@@ -98,11 +98,14 @@ The map of documentation locations. This file lists locations only, never conten
 - `/devlog/`: one file per month, one entry per session, newest at the bottom. The permanent dated record.
 - `QUESTION_WRITING_RULES.md`: the rules for writing and reviewing deck questions. Read before any Decks content session.
 - `DECK_COPY_RULES.md`: the rules for deck copy. Read before Decks and Copy sessions.
+- `DECK_COLOR_GUIDE.md`: how a chat works on deck colors, from the checks and the three options to the sheet and the apps. Read before any color task, after "Deck colors" in `DECK_COPY_RULES.md`.
 - `GERMAN_COPY_RULES.md`: the rules for the German version, register, length, punctuation and what never gets translated. Read before any translation session.
 - `WHO_QUESTION_RULES.md`: the rules for who questions (Gentle Spark): what they are, the writing rules, the shapes, the sheet tab and the delivery format. Read before writing any who question.
 - `tools/build_content.py`: builds the content files from the sheet exports, checks them and reports what changed. How to run it is in `tools/README.md`. Every content export runs it.
 - `tools/store_screenshots.py`: checks the App Store screenshot exports of a release and writes the upload files (both iPhone sizes, iPad, iPhone Duo, no alpha). How to run it is in `tools/README.md`. Check and report first, then build.
 - `tools/check_deck_colors.py`: measures the deck colors in a `decks` export against the "Deck colors" rules in `DECK_COPY_RULES.md`. Run it on every color change: `python3 -I tools/check_deck_colors.py decks.csv`.
 - `tools/check_text_colors.py`: the same for the two text colors, subtitle on the front and spot on the back; also checks one new pair. How to call it: the top of the file.
+- `tools/deck_colors_order.py`: draws all decks as color fields in one continuous order, similar fronts next to each other.
+- `tools/deck_colors_snapshot.csv`: the last agreed colors of every deck. Compare a new export with it first.
 - The README holds the devlog rules.
 

@@ -33,6 +33,33 @@ python3 -I tools/build_content.py csv out /path/to/qwava-app/Qwava/Qwava
 
 The live folder is the last state pushed to GitHub. If Raf has content in Xcode that is not pushed yet, the change report compares against the older state; say so.
 
+### Only the decks sheet changed
+
+For a change that touches only the `decks` sheet, such as new colors, `decks.csv` alone is enough. Run this from the repo root; it uses the script's own functions and writes `decks.json`, `de_decks.json` and `es_decks.json`:
+
+```
+python3 -I - csv out /path/to/qwava-app/Qwava/Qwava <<'PY'
+import os, sys
+sys.path.insert(0, "tools")
+import build_content as b
+src, out, live = sys.argv[1:]
+rows = b.read_csv(src, "decks")
+keys = [r["deck_key"] for r in rows]
+bad = [(r["deck_key"], c) for r in rows for c in r if c.endswith("_color") and not b.COLOR.match(r[c])]
+bad += [(r["deck_key"], f + s) for r in rows for f in ("title", "subtitle", "description", "explanation") for s in ("", "_de", "_es") if not r[f + s].strip()]
+bad += [n for n in ("deck_filters", "deck_labels", "questions") if {x["deck_key"] for x in b.read_live(live, n)} != set(keys)]
+if bad or len(keys) != len(set(keys)):
+    sys.exit(f"Not built: {bad or 'duplicate deck_key'}")
+os.makedirs(out, exist_ok=True)
+b.write_json(out, "decks", [b.pick(r, b.DECK_KEYS) for r in rows])
+for code in ("de", "es"):
+    b.write_json(out, code + "_decks", b.build_decks(rows, b.DECK_KEYS, code))
+print(*sum(b.changes(out, live), []), sep="\n")
+PY
+```
+
+A new deck, or a change in any other sheet, needs the full export.
+
 ### What it builds
 
 `decks`, `decksfav`, `deck_filters`, `deck_labels`, `questions`, `follow_ups`, `messages`, `who_questions` (when its CSV is there), and the `de_` and `es_` twin of each except `deck_filters`. In `es_questions` and `de_questions`, `deck_name` is the translated deck title. Same format as the live files: json, 1 space indent, UTF 8, trailing newline. On the November 2026 sheets it rebuilt all 13 live files byte for byte.
@@ -140,3 +167,12 @@ Check with `ffprobe`: 886 x 1920, H.264 High, 30 fps constant, bt709, a silent A
 - One file serves both Dynamic Island rows.
 - The iPhone Duo takes the same 886 x 1920 file. A Duo recording has a wider shape and can't be used.
 - Name the results `qwava-preview-en.mp4`, `-de`, `-es`, in the release folder.
+
+## Deck colors
+
+- `check_deck_colors.py`: front, back and outline of every deck. `python3 -I tools/check_deck_colors.py decks.csv`
+- `check_text_colors.py`: subtitle and spot of every deck, and the similar pairs. `python3 -I tools/check_text_colors.py decks.csv`
+- `deck_colors_order.py`: all decks as color fields in one continuous order. `python3 -I tools/deck_colors_order.py decks.csv order.png`
+- `deck_colors_snapshot.csv`: the last agreed colors.
+
+How to use them in a chat: `DECK_COLOR_GUIDE.md`.

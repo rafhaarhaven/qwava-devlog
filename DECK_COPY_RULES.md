@@ -49,7 +49,7 @@ No hyphens and no em dashes in any deck text or label. Use commas, or reword.
 
 ## Deck colors
 
-The front color is the calm base; all decks should feel like one family. Check every new or changed color with `python3 -I tools/check_deck_colors.py decks.csv` before presenting it.
+The front color is the calm base; all decks should feel like one family. Check every new or changed color with `python3 -I tools/check_deck_colors.py decks.csv` before presenting it. How a chat works on colors with Raf, step by step, is in `DECK_COLOR_GUIDE.md`.
 
 - Front (`card_background_color`), light: contrast with white from 4.8 to 9.5 for existing decks. New decks: 4.8 to 8. On a lighter front the subtitle has to be almost white to pass AA (4.5), and the card is too bright in dark mode. At 4.8 yellow, lime and mint subtitles keep visible color; pink, coral and light blue stay almost white until about 5.2.
 - Front, saturation: S in HSB from 30 to 70.
@@ -61,15 +61,15 @@ The front color is the calm base; all decks should feel like one family. Check e
 - Back (`explanation_background_color`): the front mixed with 27 percent black, each RGB channel times 0.73. Accepted range 22 to 32 percent.
 - Outline (`card_outline_color`): the front mixed with white until it is 20 steps lighter in L*. Accepted range 18 to 22.
 - Subtitle (`subtitle_color`), on the front: passes AA, contrast 4.5 or more. It is the lighter of the two text colors and can be almost white on the lightest fronts.
-- Spot (`explanation_spot_color`), on the back: passes AA and stays calm, contrast from 4.5 to 8. Visible strength (chroma in Lab) from 8 to 30. Same hue as the subtitle, darker and with more color.
+- Spot (`explanation_spot_color`), on the back: passes AA and stays calm, contrast from 4.5 to 8. Visible strength (chroma in Lab) from 8 to 30. Same hue as the subtitle, darker and with more color. For a new spot aim for a strength of 15 to 24; 25 already looked too strong on a dark back.
 - Never the same color for subtitle and spot: one of them would be too bright or fail AA.
-- Two decks with a similar front (distance below about 8) do not get similar subtitle and spot colors. The hue is free and comes from the image or the topic.
+- Two decks with a similar front (distance below about 8) do not get similar subtitle and spot colors. The limit for the spots is a distance of 6; for a new one aim for more than 8. The list of similar pairs in the text color check has to be empty. The hue is free and comes from the image or the topic.
 - Check both text colors with `python3 -I tools/check_text_colors.py decks.csv`. For one new pair add the deck number and the two colors; it also shows the decks with the closest fronts.
-- New text colors come as three pairs of subtitle and spot per deck, hex and contrast, no image. Raf tests them in Figma, whose AA check gives the same numbers.
+- New text colors come as three pairs of subtitle and spot per deck, in three different hues, with hex and contrast, no image, and one clear pick that fits the goal. Raf tests them in Figma, whose AA check gives the same numbers.
 - When a front changes, back and outline are recalculated with it, and Raf gets all three values together.
 - When a range changes, decks move in proportion to how far out they are. Never push them all to the same edge value.
-- Show colors on the card with the real image, old next to new, with the hex. Raf tests them in Figma before the CSV is made.
-- The last agreed colors of all decks are in `tools/deck_colors_snapshot.csv` (number, title, back, front, outline). Compare a new export with it first, and replace it whenever Raf confirms new values in the sheet.
+- Show new front colors on the card with the real image, old next to new, with the hex. Raf tests them in Figma before the CSV is made.
+- The last agreed colors of all decks are in `tools/deck_colors_snapshot.csv` (number, title, back, front, outline, subtitle, spot). Compare a new export with it first, and replace it whenever Raf confirms new values in the sheet.
 
 ## deck_key naming
 
