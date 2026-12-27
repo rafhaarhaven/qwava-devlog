@@ -51,7 +51,7 @@ No hyphens and no em dashes in any deck text or label. Use commas, or reword.
 
 The front color is the calm base; all decks should feel like one family. Check every new or changed color with `python3 -I tools/check_deck_colors.py decks.csv` before presenting it.
 
-- Front (`card_background_color`), light: contrast with white from 4.6 to 9.5 for existing decks. New decks: 4.6 to 8. On a lighter front even an almost white subtitle can fail AA (4.5).
+- Front (`card_background_color`), light: contrast with white from 4.8 to 9.5 for existing decks. New decks: 4.8 to 8. On a lighter front the subtitle has to be almost white to pass AA (4.5), and the card is too bright in dark mode. At 4.8 yellow, lime and mint subtitles keep visible color; pink, coral and light blue stay almost white until about 5.2.
 - Front, saturation: S in HSB from 30 to 70.
 - Front, visible strength: chroma in Lab (root of a² + b²) not above 55. S in HSB misses it: magenta with S 70 looks far stronger than brown or teal with S 70.
 - No exceptions: every deck is inside every range. A new or changed color has to pass all of them before Raf sees it.

@@ -2,7 +2,7 @@ number,title,back,front,outline
 #01,Career Journeys,#502935,#6D3849,#956F7B
 #02,Ideas & Ventures,#27444F,#325D6D,#708E99
 #03,Crossing Borders,#631F3F,#872B56,#AB6B89
-#04,Real vs Ideal,#405C47,#577E61,#97AF9E
+#04,Real vs Ideal,#3E5945,#557A5E,#94AB99
 #05,Shared Struggles,#523D30,#705442,#9C887C
 #06,Then vs Now,#5A3357,#824d7e,#AB87A8
 #07,Weeks Apart,#792D2D,#A63E3E,#C58181
@@ -13,15 +13,15 @@ number,title,back,front,outline
 #12,Everyday Joys,#564D39,#76694E,#A59D8B
 #13,Cultural Bits,#5B3D1B,#7C5325,#A5896A
 #14,Real Resilience,#26363A,#344A50,#69797E
-#15,Play & Nostalgia,#205D68,#2C7F8F,#7FB1BB
-#16,Unwritten Rules,#84432D,#B55C3E,#D39D8B
-#17,Sliding Doors,#6A5047,#916D61,#BBA59D
-#18,Shifting Roles,#754A49,#A06564,#C5A0A0
+#15,Play & Nostalgia,#1F5B66,#2B7C8C,#7CAEB8
+#16,Unwritten Rules,#80412C,#B0593C,#CF9988
+#17,Sliding Doors,#674D45,#8D6A5F,#B7A19B
+#18,Shifting Roles,#724848,#9C6262,#C19D9D
 #19,Left Unfinished,#453D1A,#5E5423,#8D8563
-#20,Hot Takes,#7F4727,#AE6135,#CE9F85
-#21,Before Weekend,#88365E,#BA4A81,#D692B3
-#22,Weekend Debrief,#275D5F,#358082,#84B1B3
-#23,Between Meetings,#65541F,#8A732A,#B7A97C
+#20,Hot Takes,#7C4526,#AA5E34,#CA9C82
+#21,Before Weekend,#86355D,#B84980,#D491B3
+#22,Weekend Debrief,#265B5C,#347C7E,#81ADAF
+#23,Between Meetings,#62521E,#867029,#B3A579
 #24,The Quiet Season,#4E3736,#6B4C4A,#96807F
 #25,Lisbon First Time,#21546E,#2D7397,#79A5BD
 #26,Startup Talk,#4B2F50,#67406D,#927696
@@ -29,29 +29,29 @@ number,title,back,front,outline
 #28,Berlin Unfiltered,#2F5560,#417584,#85A7B0
 #29,Press Play,#6C2535,#943349,#B67583
 #30,"Food, Simply",#5D4D3D,#7F6A54,#AD9F91
-#31,Movie Nights,#5B5629,#7D7638,#AEAA83
+#31,Movie Nights,#595428,#7A7337,#ABA781
 #32,Game On,#513F5F,#6F5682,#9D8CAA
 #33,The Long Days,#872D40,#B93D58,#D48798
 #34,Off the Clock,#48366C,#634A94,#9381B5
-#35,Dressed for It,#704A5A,#9A667B,#C1A1AE
-#36,Growing Up,#7B4840,#A86257,#CA9F98
-#37,Sibling Stories,#6C5027,#946E36,#BDA683
+#35,Dressed for It,#6F4855,#986374,#BF9DA8
+#36,Growing Up,#78453E,#A45F55,#C69C95
+#37,Sibling Stories,#6A4E27,#916B35,#BAA281
 #38,First Date,#6E3350,#94466C,#B8849D
 #39,Team Sync,#39426C,#4E5A94,#868EB6
 #40,Creative Collab,#613D42,#85545B,#AD8C90
 #41,Next Stop,#2A4566,#3A5F8C,#7892B0
 #42,Digital Life,#572448,#773163,#9E6D90
 #43,Good Nights,#504573,#6E5E9D,#A095BE
-#44,Worth It,#215E56,#2D8176,#7FB2AB
+#44,Worth It,#205C55,#2C7E74,#7CAFA9
 #45,Brain Food,#402A5A,#57397B,#846E9F
 #46,Crowd or Quiet,#333A52,#465070,#7A8198
 #47,At Home,#662B2B,#8C3B3B,#B07878
 #48,The Morning,#245079,#326EA6,#7BA2C6
 #49,Local Secrets,#3A4556,#4F5F76,#8691A1
-#50,Slow Down,#625436,#86734A,#B4A88F
+#50,Slow Down,#5F5235,#827048,#B0A58B
 #51,Founding Solo,#664254,#8C5A73,#B493A4
 #52,Back Again,#1A3855,#234D74,#607E9B
-#53,Hot Day,#754B2A,#A0673A,#C5A286
+#53,Hot Day,#734A2A,#9D6539,#C29F84
 #54,Around the Table,#5B2230,#7D2F42,#A26B78
 #55,Make a Wish,#733D4E,#9E546B,#C191A0
 #56,Still Close,#273943,#364E5C,#6D7E89
@@ -63,4 +63,4 @@ number,title,back,front,outline
 #62,What a Year,#362F49,#4A4164,#79738D
 #63,Before I Was Born,#3A5756,#507776,#90A9A8
 #64,"Your Age, My Age",#2D3543,#3D495C,#717987
-#65,No Right Words,#7B3F74,#A9569F,#CB98C5
+#65,No Right Words,#783D72,#A5549C,#C896C2
