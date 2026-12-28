@@ -4,13 +4,13 @@ How a chat works on deck colors with Raf, step by step. The rules and limits the
 
 ## Where things stand (28 December 2026)
 
-- All 65 decks pass every color rule: front, back, outline, subtitle and spot. No two decks with a similar front have a similar spot.
+- All 65 decks pass every color rule: front, back, outline, subtitle and spot. No two decks with a similar front have a similar spot. Both checks show 0 to fix.
 - `tools/deck_colors_snapshot.csv` holds all agreed values. Do not reopen a deck unless Raf asks.
 - What was done before: the fronts, backs and outlines were set first. Then every deck that failed got a new pair of text colors. The light limit for fronts went from 4.6 to 4.8 (17 decks became darker). Then the similar pairs were solved.
 - 28 December, fronts: Raf found some lighter decks too pastel in the app. 25 fronts changed. Most became slightly darker, and the light limit now depends on the color: warm 4.8, cool 5.2, weak 5.4. The check script tests it. After that, seven fronts were moved apart where the darker decks had come too close (Networking Unplug greyer, Play & Nostalgia bluer, Berlin Unfiltered darker and more teal, First Date more purple, Dressed for It and The Story Behind greyer, Next Stop darker).
 - 28 December, text colors: on the darker backs the spots looked too bright to Raf. Each spot of a changed deck went slightly darker in its own hue, back to the contrast it had before the back changed. 17 subtitles on the darker fronts got more color in their own hue, never more than their spot. Raf then asked for the lowest spot contrast to be 5.6; eight spots went a small step lighter for that.
 - The lowest spot contrast is now a rule: 5.6. The text check tests it, and also that the subtitle is lighter than the spot.
-- Open, the text check shows 2 to fix: #39 Team Sync and #07 Weeks Apart have a subtitle that is darker than their spot. Raf got three pairs for each on 28 December; his picks are not in the sheet yet. #63 is solved.
+- The last two decks with a subtitle darker than their spot got a new pair: #07 Weeks Apart apricot (#FDE1C7 and #F2D2B5), #39 Team Sync sky blue (#C4E2FD and #B0D5F5). Nothing is open.
 
 ## The five colors of a card
 
