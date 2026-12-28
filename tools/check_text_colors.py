@@ -39,11 +39,12 @@ FIELDS = ('subtitle_color', 'explanation_spot_color', 'card_background_color', '
 def problems(s, p, f, b):
     w = []
     if contrast(s, f) < 4.5: w.append('subtitle fails AA')
-    if contrast(p, b) < 4.5: w.append('spot fails AA')
+    if contrast(p, b) < 5.55: w.append('spot below 5.6')
     if contrast(p, b) > 8: w.append('spot above 8')
     if strength(p) > 30.5: w.append('spot too strong')
     if strength(p) < 8: w.append('spot almost white')
     if s.lower() == p.lower(): w.append('same color twice')
+    elif lab(s)[0] <= lab(p)[0]: w.append('subtitle darker than spot')
     return w
 def line(r, s, p, f, b):
     return '%s %s  subtitle %s %.1f  spot %s %.1f  strength %.0f  %s' % (r['number'], r['title'], s, contrast(s, f), p, contrast(p, b), strength(p), ', '.join(problems(s, p, f, b)) or 'ok')
