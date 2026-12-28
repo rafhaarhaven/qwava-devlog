@@ -51,7 +51,12 @@ No hyphens and no em dashes in any deck text or label. Use commas, or reword.
 
 The front color is the calm base; all decks should feel like one family. Check every new or changed color with `python3 -I tools/check_deck_colors.py decks.csv` before presenting it. How a chat works on colors with Raf, step by step, is in `DECK_COLOR_GUIDE.md`.
 
-- Front (`card_background_color`), light: contrast with white from 4.8 to 9.5 for existing decks. New decks: 4.8 to 8. On a lighter front the subtitle has to be almost white to pass AA (4.5), and the card is too bright in dark mode. At 4.8 yellow, lime and mint subtitles keep visible color; pink, coral and light blue stay almost white until about 5.2.
+- Front (`card_background_color`), light: contrast with white up to 9.5 for existing decks, up to 8 for new decks. How light a front may be depends on its color, because a light front with a cool or a weak color looks pastel next to its image and too bright in dark mode:
+  - Warm fronts with clear color (red, orange, brown, yellow, olive; hue in Lab from 20 to 110, strength 20 or more): contrast 4.8 or more.
+  - Cool fronts (green, teal, blue, violet, magenta, pink; every other hue): 5.2 or more.
+  - Weak fronts of any hue (strength below 20): 5.4 or more.
+- On a lighter front the subtitle has to be almost white to pass AA (4.5). At 4.8 yellow, lime and mint subtitles keep visible color; pink, coral and light blue stay almost white until about 5.2.
+- A front that looks pastel has two causes, too light or too little color. Try a darker version first and keep the hue; more color often runs into a neighbor deck. A front that is light and very strong (No Right Words, Before Weekend) gets darker and a touch calmer.
 - Front, saturation: S in HSB from 30 to 70.
 - Front, visible strength: chroma in Lab (root of a² + b²) not above 55. S in HSB misses it: magenta with S 70 looks far stronger than brown or teal with S 70.
 - No exceptions: every deck is inside every range. A new or changed color has to pass all of them before Raf sees it.

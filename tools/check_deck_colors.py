@@ -20,6 +20,10 @@ def lab(h):
     x, y, z = f(X/0.95047), f(Y), f(Z/1.08883)
     return 116*y - 16, 500*(x - y), 200*(y - z)
 def strength(h): return math.hypot(*lab(h)[1:])
+def hue(h): return math.degrees(math.atan2(lab(h)[2], lab(h)[1])) % 360
+def light_limit(h):  # the lightest a front may be: weak 5.4, warm 4.8, cool 5.2
+    if strength(h) < 20: return 5.4
+    return 4.8 if 20 <= hue(h) <= 110 else 5.2
 def distance(p, q):  # CIEDE2000
     L1, a1, b1 = lab(p); L2, a2, b2 = lab(q)
     Cb = (math.hypot(a1, b1) + math.hypot(a2, b2)) / 2
@@ -40,14 +44,15 @@ def distance(p, q):  # CIEDE2000
 rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
 F = {r["number"]: r[FRONT] for r in rows}
 print(len(rows), "decks")
-print("\nAll fronts, lightest first: contrast, saturation, strength")
+print("\nAll fronts, lightest first: contrast, saturation, strength, light limit")
 for r in sorted(rows, key=lambda r: contrast(r[FRONT])):
     h = r[FRONT]; c, s, v = contrast(h), sat(h), strength(h); note = []
-    if not 4.75 <= c <= 9.55: note.append("LIGHT OUTSIDE 4.8 to 9.5")
+    lim = light_limit(h)
+    if not lim - 0.05 <= c <= 9.55: note.append(f"LIGHT OUTSIDE {lim} to 9.5")
     elif c > 8.05: note.append("darker than 8")
     if not 29.5 <= s <= 70.5: note.append("SATURATION OUTSIDE 30 to 70")
     if v > 55.5: note.append("STRENGTH OVER 55")
-    print(f'{r["number"]} {r["title"]:<20} {h.upper()}  {c:4.1f}  {s:3.0f}  {v:3.0f}  {", ".join(note)}')
+    print(f'{r["number"]} {r["title"]:<20} {h.upper()}  {c:4.1f}  {s:3.0f}  {v:3.0f}  {lim}  {", ".join(note)}')
 print("\nBack: share of black against the front, rule 22 to 32 percent")
 bad = [(r["number"], round(k)) for r in rows for k in [100*(1 - sum(rgb(r[BACK]))/sum(rgb(r[FRONT])))] if not 21.5 <= k <= 32.5]
 print(bad or "all inside")

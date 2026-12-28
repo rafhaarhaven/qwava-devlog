@@ -2,12 +2,14 @@
 
 How a chat works on deck colors with Raf, step by step. The rules and limits themselves are in `DECK_COPY_RULES.md`, section "Deck colors". Read that first; it wins if something here differs.
 
-## Where things stand (27 December 2026)
+## Where things stand (28 December 2026)
 
-- All 65 decks pass every color rule: front, back, outline, subtitle and spot. No two decks with a similar front have a similar spot.
+- All 65 fronts, backs and outlines pass every rule. One spot is open: #63 Before I Was Born is above 8 on its darker back (8.4) and needs a slightly darker spot in the same hue.
 - `tools/deck_colors_snapshot.csv` holds all agreed values. Do not reopen a deck unless Raf asks.
-- What was done: the fronts, backs and outlines were set first. Then every deck that failed got a new pair of text colors. The light limit for fronts went from 4.6 to 4.8 (17 decks became darker). At the end the similar pairs were solved.
-- Three older decks pass, but their subtitle is slightly darker than their spot: #07, #39 and #63. Known and left as they are.
+- What was done: the fronts, backs and outlines were set first. Then every deck that failed got a new pair of text colors. The light limit for fronts went from 4.6 to 4.8 (17 decks became darker). Then the similar pairs were solved.
+- 28 December: Raf found some lighter decks too pastel in the app. 23 fronts became slightly darker, and the light limit now depends on the color: warm 4.8, cool 5.2, weak 5.4. The check script tests it.
+- Next: the spots. On the darker backs some spots look too bright to Raf (he named Everyday Joys, Dressed for It, Make a Wish, The Story Behind as examples). He wants them slightly less bright or less saturated.
+- Three older decks pass, but their subtitle is slightly darker than their spot: #07, #39 and #63. Not decided yet; #63 is solved when its spot changes.
 
 ## The five colors of a card
 
