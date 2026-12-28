@@ -4,12 +4,13 @@ How a chat works on deck colors with Raf, step by step. The rules and limits the
 
 ## Where things stand (28 December 2026)
 
-- All 65 fronts, backs and outlines pass every rule. One spot is open: #63 Before I Was Born is above 8 on its darker back (8.4) and needs a slightly darker spot in the same hue.
+- All 65 decks pass every color rule: front, back, outline, subtitle and spot. No two decks with a similar front have a similar spot.
 - `tools/deck_colors_snapshot.csv` holds all agreed values. Do not reopen a deck unless Raf asks.
-- What was done: the fronts, backs and outlines were set first. Then every deck that failed got a new pair of text colors. The light limit for fronts went from 4.6 to 4.8 (17 decks became darker). Then the similar pairs were solved.
-- 28 December: Raf found some lighter decks too pastel in the app. 23 fronts became slightly darker, and the light limit now depends on the color: warm 4.8, cool 5.2, weak 5.4. The check script tests it.
-- Next: the spots. On the darker backs some spots look too bright to Raf (he named Everyday Joys, Dressed for It, Make a Wish, The Story Behind as examples). He wants them slightly less bright or less saturated.
-- Three older decks pass, but their subtitle is slightly darker than their spot: #07, #39 and #63. Not decided yet; #63 is solved when its spot changes.
+- What was done before: the fronts, backs and outlines were set first. Then every deck that failed got a new pair of text colors. The light limit for fronts went from 4.6 to 4.8 (17 decks became darker). Then the similar pairs were solved.
+- 28 December, fronts: Raf found some lighter decks too pastel in the app. 25 fronts changed. Most became slightly darker, and the light limit now depends on the color: warm 4.8, cool 5.2, weak 5.4. The check script tests it. After that, seven fronts were moved apart where the darker decks had come too close (Networking Unplug greyer, Play & Nostalgia bluer, Berlin Unfiltered darker and more teal, First Date more purple, Dressed for It and The Story Behind greyer, Next Stop darker).
+- 28 December, text colors: on the darker backs the spots looked too bright to Raf. Each spot of a changed deck went slightly darker in its own hue, back to the contrast it had before the back changed. 17 subtitles on the darker fronts got more color in their own hue, never more than their spot. Raf then asked for the lowest spot contrast to be 5.6; eight spots went a small step lighter for that.
+- Open: #39 Team Sync has a subtitle and a spot that are almost the same color, and the subtitle is the darker one. It needs a new pair, three options as usual. #07 Weeks Apart also has a subtitle slightly darker than its spot. Raf has not decided on these two. #63 is solved.
+- Not a written rule yet: the lowest spot contrast of 5.6. The rule still says 4.5. Ask Raf before a new spot goes below 5.6.
 
 ## The five colors of a card
 
