@@ -112,5 +112,6 @@ The map of documentation locations. This file lists locations only, never conten
 - `tools/check_text_colors.py`: the same for the two text colors, subtitle on the front and spot on the back; also checks one new pair. How to call it: the top of the file.
 - `tools/deck_colors_order.py`: draws all decks as color fields in one continuous order, similar fronts next to each other.
 - `tools/deck_colors_snapshot.csv`: the last agreed colors of every deck. Compare a new export with it first.
+- `docs/PAPER_SCREENS.md`: the Paper file with the app's screens rebuilt from the iOS code: every page and screen with its code date, the components, how a screen is built, the Paper limits, and what is still missing. Read before any work on the Paper file.
 - The README holds the devlog rules.
 

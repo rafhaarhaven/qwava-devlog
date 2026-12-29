@@ -1,0 +1,98 @@
+# Qwava screens in Paper: what exists, what is missing, how to build
+
+Updated: 2026 12 29
+
+The Paper file "Qwava, screens from code" documents the state of the iOS app as screens rebuilt from the Swift code. It is not a design source: the code is. Read this file before any work on the Paper file.
+
+## 1. Where it is
+
+* Paper file: "Qwava, screens from code", in the folder "Projects". File ID `01MA98HAJGW8NNCADAQ1CED9VY`.
+* Paper is reached through the Paper tools on Raf's Mac (tool names start with `mcp__remote-devices__Paper__`). The Mac must be on with Paper open.
+* An older Figma draft exists ("Qwava, Your Space (from code)"). It stopped on 27 Nov 2026 and is not kept up to date.
+
+## 2. Limits to plan around
+
+* Paper Free has a weekly and a daily limit on tool calls. Both were hit (20 Dec weekly, 29 Dec daily). When a limit is hit, stop, report what is half built, and continue after the reset.
+* Save calls: update many instances in one `update_props` call, create artboards in one batch, duplicate an artboard instead of rewriting it, and take a screenshot per group of screens, not per screen.
+* `duplicate_nodes` on a full Your Space artboard returns a very long list of IDs. Use it only when it replaces several writes.
+
+## 3. How a screen is built
+
+1. Read the Swift file of the screen in `qwava-app` at its latest commit. Copy texts, sizes, spacings and colors from the code. Never write copy from memory.
+2. Take example content from the bundled JSON files (`decks.json`, `questions.json`, `follow_ups.json`, `who_questions.json`, `deck_filters.json`). Deck colors always come from `decks.json` of the same commit.
+3. Build with the components listed below. A new kind of screen gets its own component with simple props (texts, colors, switches), so states are one prop apart.
+4. Name every artboard with its case ("Signed in, notifications off"). Name layers by what they are. Mark anything that is not in the app ("drop the image here", "off, 45%").
+5. Check with a screenshot, say plainly what was checked and what was not, then release the working indicator.
+6. Before work on the person page or any card about a person, read the Notion page "Person Prompt Engine".
+
+Paper rules that matter: layout with flex only (no margin, grid or tables); artboards 402 wide; `height: fit-content` for scrolling screens, 874 for fixed ones; a component cannot contain another component; local images do not work inside components.
+
+## 4. Type, colors, images
+
+* Font: Inter. Sizes from `BrandFont`: caption 12, callout 14, body 17, headline 20, h3 22, h2 28, h1 34, displayL 42, displayXXL 82. Weights: light 300, regular 400, medium 500.
+* Tokens in the file: page and surface colors, ink colors, primary colors, placeholder colors, text sizes and radii (28 tokens, names start with `--color`, `--text`, `--radius`).
+* Sheets on pink (`PrimaryLight`) use card color `#FAEEF0` (`SurfacePrimary`). Inset boxes use `#F2F2F7` (`SurfaceCardInset`).
+* Switches are drawn in `PrimaryDark` by Raf's choice. The app draws them in system green. Every screen component with switches has a `toggleColor` prop.
+* Deck images load from the content server: `https://content.qwava-app.com/app/v1/images/<image_base>.jpg` and `<image_base>_small.jpg`. Also there: `favorite01`, `placeholder_decks`. Not there: `placeholder_qwava_01` to `07`.
+* Bundled images cannot be loaded and are labeled frames: onboarding posters, WelcomeImage, BannerWatch, BannerWidget, GoogleG, the placeholder covers of Your Space.
+* Hand drawn approximations: tab bar, toolbar icons, segmented controls, menus, time pickers, card shadows.
+* Example people: Anna, Jonas, Mara, Lena, Tomás. Times use the 24 hour clock.
+
+## 5. Components
+
+* `Ca1` DeckCardVertical, `Ca2` DeckCardHorizontal: deck cards on Your Space.
+* `Ca3` QuestionCard (big or small, with mini deck and send button), `Ca4` SentStub, `Ca5` PersonChip, `Ca6` SectionHeader.
+* `Ca7` TabBar, `CaA` StatusBar, `CaB` PageHeader (tab pages), `CaI` DetailHeader (pushed pages).
+* `Ca8` DeckCardHome (cover), `Ca9` DeckCardHomeBack, `CaO` WhoCardHome (front, back, came back for a person).
+* `CaC` QuickMixPanel, `CaD` QuestionPlayerScreen (heart, share, download; from deck line; saved heart).
+* `CaE` OnboardingSlide, `CaF` SignInScreen.
+* `CaG` PersonAskCard, `CaH` FollowUpOfferCard, `CaJ` PersonSettingsScreen.
+* `CaK` MoreContent, `CaL` NotificationsPageContent.
+* `CaM` SpaceDeckColorCard (birthday card and plan card), `CaN` SpaceWhiteCard (reminder card and notification ask).
+
+## 6. Pages and screens
+
+Code date says which commit day the screens were read from.
+
+**1. Start** (code 29 Dec): splash; onboarding 1 to 4; welcome; sign in empty; sign in filled.
+
+**2. Home** (code 29 Dec for who cards, 20 Dec for the rest, colors 29 Dec): default; centered card on its back; who card after its deck; who card turned (Keep them in mind); who card that came back for a person.
+Empty artboards waiting: filters sheet off; filters sheet on; search "apart" (decks and questions); search "nickname" (questions only); search "debrief" (decks only).
+
+**3. Quick Mix** (code 20 Dec): default; changed selection; no questions (not reachable with today's content); three players from a Quick Mix with the from deck line (short, medium, long).
+
+**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long).
+Empty artboards waiting: share screen (Natural Reach); download screen.
+
+**5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short and medium.
+Empty artboards waiting: saved questions deck player long; Favorites settings sheet.
+
+**6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask.
+
+**7. Person page** (code 29 Dec): slot as recommendation; slot as the ask "How close are you?"; slot as follow up offer. Same history under all three.
+
+**8. Person settings** (code 29 Dec): nothing set; some answers; everything set.
+
+**9. More** (code 29 Dec): guest with banners; signed in, notifications off; signed in, notifications on; page Notifications and reminders off; the same page on with all options open.
+Empty artboards waiting: page Who comes to mind? on with hidden items; the same page off.
+
+## 7. Prepared content for the waiting screens
+
+* Saved questions player, long: "What's something you bought recently that made you feel fancier than you actually are?", from Weeks Apart, heart saved.
+* Favorites settings (`FavoritesSettingsView.swift`): "Saved questions deck" with the switch "Pin "Stuck With Me" to the top"; "Clear data" with "Clear favorite decks" and "Clear saved questions" and their counts.
+* Filters (`FiltersView.swift`): off shows only the switch and "65 decks to explore". On shows Audience, Closeness and Category with one switch per option. Example: 6+ people, Just met and Work & Ambition off gives "64 decks matching filters".
+* Search (`HomeSearchOverlay.swift`, `HomeSearchResults.swift`): field "Decks and questions" with Cancel; decks as compact deck cards, questions as compact question cards with the mini deck. "apart": Weeks Apart, Years Apart and 5 questions. "nickname": 3 questions, no deck. "debrief": Weekend Debrief, no question.
+* Who comes to mind? page (`WhoCardsPage.swift`): main switch; off shows the reason text; on shows "Hidden by you" with the groups Topics, All cards from a deck, Single questions, each row with Show again or Undo.
+* Share screen (`NaturalReachView.swift`): title Share, the question, "Who are you thinking of?" chips, recency and closeness pickers, "Send the question as an image" with the look picker, Customize message, Message with Shuffle, "Continue to share".
+* Download screen (`SaveCardView.swift`): title Download, the question, "Choose a look" (White card, Card in the deck's frame, Card in the deck's color), "Copy the question", "Continue to download".
+
+## 8. Known gaps
+
+* Not built at all: the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
+* Your Space sections and Quick Mix were read on 20 Dec and not checked again.
+* The follow up offer card uses the wrong color for its suggestion box (should be `#F2F2F7`).
+* Not checked by screenshot: onboarding 2 to 4, sign in empty, two Person settings states, two signed in More states, Your Space C to F, who card front, the download icon in the player.
+
+## 9. Keeping it current
+
+When a release changes a screen that exists here, the screen is rebuilt from the new code and its code date in section 6 is updated. Deck colors are refreshed from `decks.json` in one `update_props` call per page.
