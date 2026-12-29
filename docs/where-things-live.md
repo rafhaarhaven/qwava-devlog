@@ -105,7 +105,6 @@ The map of documentation locations. This file lists locations only, never conten
 - `GERMAN_COPY_RULES.md`: the rules for the German version, register, length, punctuation and what never gets translated. Read before any translation session.
 - `WHO_QUESTION_RULES.md`: the rules for who questions (Gentle Spark): what they are, the writing rules, the shapes, the sheet tab and the delivery format. Read before writing any who question.
 - `tools/build_content.py`: builds the content files from the sheet exports, checks them and reports what changed. How to run it is in `tools/README.md`. Every content export runs it.
-- `docs/app-preview-video.md`: how the App Store preview videos are made before a release: the requirements, the six decks on Home, the timed script and how it is recorded in three languages. Read before making or changing a preview video.
 - `tools/store_screenshots.py`: checks the App Store screenshot exports of a release and writes the upload files (both iPhone sizes, iPad, iPhone Duo, no alpha). How to run it is in `tools/README.md`. Check and report first, then build.
 - `tools/check_deck_colors.py`: measures the deck colors in a `decks` export against the "Deck colors" rules in `DECK_COPY_RULES.md`. Run it on every color change: `python3 -I tools/check_deck_colors.py decks.csv`.
 - `tools/check_text_colors.py`: the same for the two text colors, subtitle on the front and spot on the back; also checks one new pair. How to call it: the top of the file.

@@ -152,7 +152,7 @@ Not covered: the Play Store images. Check them by hand: 24 bit PNG or JPEG witho
 
 ## App preview videos (App Store)
 
-The recording itself (the decks, the timed script, the UI test): `docs/app-preview-video.md`. Raf records each preview in the Simulator (iPhone 17), one per language. A raw recording is always rejected: it has no audio track, an sRGB colour tag, a variable frame rate and the wrong size. A chat converts it in two passes, decoding to raw video first so the sRGB tag is dropped:
+Raf records each preview in the Simulator (iPhone 17), one per language. A raw recording is always rejected: it has no audio track, an sRGB colour tag, a variable frame rate and the wrong size. A chat converts it in two passes, decoding to raw video first so the sRGB tag is dropped:
 
 ```
 ffmpeg -i IN.mp4 -vf "fps=30,scale=886:1920:flags=lanczos,setsar=1" -pix_fmt yuv420p -f rawvideo - | \
