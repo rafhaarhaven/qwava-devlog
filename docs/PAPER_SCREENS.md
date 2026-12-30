@@ -78,16 +78,40 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 * Search: "apart" gives Weeks Apart, Years Apart and 5 questions; "nickname" gives 3 questions and no deck; "debrief" gives Weekend Debrief and no question. Real results from `decks.json` and `questions.json`.
 * Filters on: 6+ people, Just met and Work & Ambition off gives "64 decks matching filters".
-* Share and download screens: "When did you feel closest to me?" from Still Close; the message lines come from `messages.json` (ongoing, kind of close).
+* Share and download screens: "When did you feel closest to me?" from Still Close; the message lines come from `messages.json`, picked to fit the recency and closeness shown on each screen.
 * Who comes to mind? page: the hidden items are invented (topic Siblings, decks Founding Solo and Old Classmates, one question from Weeks Apart).
 
 ## 8. Known gaps
 
-* Not built at all: the name prompt with chips and with a name typed, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file holds 68 screens.
+
+**Out of date (the screen exists, the app changed since)**
+
+* Your Space B to G: since 27 Dec the default order has Your people above Sent out lately, and a question sent to several people shares one pill ("Sent to Anna and Jonas"). The file still shows the old order and one pill per person.
+* Home cover back: the count line now also shows the saved count ("3 saved"). The filter icon gets a dot while filters are on, on Home and in the player.
 * Your Space sections and Quick Mix were read on 20 Dec and not checked again.
+
+**Missing screens, inside the app**
+
+* Player: the completed screen ("Done!" in the deck's colors, and "That's this round of X" when the depth filter holds questions back); the alert "Go to original deck?"; the depth sheet with a grey level and with the grey switch "Save a question here first."
+* Home: the sort menu behind a long press on shuffle (four options); the who card dialog Not for me; the offer to turn on reminders after Remind me (`ReminderOfferOverlay.swift`); search with nothing typed and with "Nothing came up."
+* Favorites: its sort menu; the two Clear alerts.
+* Your Space: the settings sheet (`YourSpaceSettingsView.swift`); Arrange your page (`SpaceArrangeView.swift`); the See all pages (all played decks with its sort menu, sent out lately, daily questions); a question opened that was never sent (no dots); the menu on a pill for several people.
+* Person page: the birthday card in the slot; the asks with chips (how you met, what you both enjoy, how far apart); the Noted stub; the alert Delete person; the notification ask inside the Remind me box; the card after a send "Want a gentle nudge to stay in touch with James?" (`NotificationAskOverlay.swift`).
+* Name prompt after a send: with chips and with a name typed.
+* More: Edit name; the widget tutorial; the alerts (Install on Apple Watch, Reset settings, Sign out, Sign out without saving, Delete your account, Enter your password); the keep or leave question on sign in; Reset your password; the language and start page menus open.
+
+**Missing, outside the app's own screens**
+
+* Home screen widget (two variants, three sizes), the lock screen card of a playing deck (Live Activity), the notifications, the watch app and the watch widget.
+* The three real looks of the image card (drawn simplified here).
+* iPad and iPhone Duo layouts, short screens, German and Spanish, dark mode, Android.
+
+**Known differences in what is built**
+
 * On the Who comes to mind? page the group label sits above its card; in the code it sits inside the card.
 * The search screens show no keyboard and no tab bar; whether the tab bar stays visible was not read from the code.
-* Not checked by screenshot: onboarding 2 to 4, sign in empty, two Person settings states, two signed in More states, Your Space C to F, who card front, filters off, search "nickname" and "debrief", Favorites settings, Who comes to mind? off.
+* Not checked by screenshot: onboarding 2 to 4, sign in empty, your name empty, two Person settings states, two signed in More states, Your Space C to F and I, who card front, filters off, search "nickname" and "debrief", Favorites settings, Who comes to mind? off, share with names and nobody picked, the third Customize screen.
 
 ## 9. Keeping it current
 
