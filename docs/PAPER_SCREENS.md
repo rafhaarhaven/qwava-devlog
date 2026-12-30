@@ -49,7 +49,7 @@ Paper rules that matter: layout with flex only (no margin, grid or tables); artb
 * `CaG` PersonAskCard, `CaH` FollowUpOfferCard, `CaJ` PersonSettingsScreen.
 * `CaK` MoreContent, `CaL` NotificationsPageContent.
 * `CaM` SpaceDeckColorCard (birthday card and plan card), `CaN` SpaceWhiteCard (reminder card and notification ask).
-* `CaP` FiltersSheet, `CaQ` SearchScreen (decks and questions given as text lines), `CaR` WhoCardsPageContent, `CaS` CardLookPicker (the three looks of the image card, used on the share and download screens), `CaT` ShareScreen (every share case; it builds the message text from the lines that are switched on, the way the code does), `CaU` YourNameScreen.
+* `CaP` FiltersSheet, `CaQ` SearchScreen (decks and questions given as text lines), `CaR` WhoCardsPageContent, `CaS` CardLookPicker (the three looks of the image card, used on the share and download screens), `CaT` ShareScreen (every share case; it builds the message text from the lines that are switched on, the way the code does), `CaU` YourNameScreen, `CaV` SentInfoSheet.
 
 ## 6. Pages and screens
 
@@ -62,11 +62,11 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 **3. Quick Mix** (code 20 Dec): default; changed selection; no questions (not reachable with today's content); three players from a Quick Mix with the from deck line (short, medium, long).
 
-**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) in four cases (no names yet with both pickers; names shown and nobody picked; a person picked with the recency known; a person picked with both answers known); the same screen with Customize message open in three cases (as it starts; greeting and Qwava mention off with low pressure and catchup on; every line on with the link off); the name prompt after a send with no name (`SharePersonPrompt.swift`, no chips); download screen.
+**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) in four cases (no names yet with both pickers; names shown and nobody picked; a person picked with the recency known; a person picked with both answers known); the same screen with Customize message open in three cases (as it starts; greeting and Qwava mention off with low pressure and catchup on; every line on with the link off); the name prompt after a send with no name (`SharePersonPrompt.swift`, no chips); download screen; depth filter open (`DepthFilterSheet` in `QuestionPlayerView.swift`).
 
 **5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short, medium and long (code 29 Dec); Favorites settings sheet (code 29 Dec).
 
-**6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask.
+**6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask; H a sent question opened with the mini deck at the bottom (`SpaceQuestionDetailView.swift`, code 29 Dec); I the sheet from its three dots, who it went to (`SpaceSentInfoSheet.swift`); J the same sheet with the menu of a name open.
 
 **7. Person page** (code 29 Dec): slot as recommendation; slot as the ask "How close are you?"; slot as follow up offer. Same history under all three.
 
@@ -83,7 +83,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 ## 8. Known gaps
 
-* Not built at all: the name prompt with chips and with a name typed, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
+* Not built at all: the name prompt with chips and with a name typed, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
 * Your Space sections and Quick Mix were read on 20 Dec and not checked again.
 * On the Who comes to mind? page the group label sits above its card; in the code it sits inside the card.
 * The search screens show no keyboard and no tab bar; whether the tab bar stays visible was not read from the code.
