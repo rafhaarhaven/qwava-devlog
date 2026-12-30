@@ -1,6 +1,6 @@
 # Qwava screens in Paper: what exists, what is missing, how to build
 
-Updated: 2026 12 29
+Updated: 2026 12 30
 
 The Paper file "Qwava, screens from code" documents the state of the iOS app as screens rebuilt from the Swift code. It is not a design source: the code is. Read this file before any work on the Paper file.
 
@@ -49,6 +49,7 @@ Paper rules that matter: layout with flex only (no margin, grid or tables); artb
 * `CaG` PersonAskCard, `CaH` FollowUpOfferCard, `CaJ` PersonSettingsScreen.
 * `CaK` MoreContent, `CaL` NotificationsPageContent.
 * `CaM` SpaceDeckColorCard (birthday card and plan card), `CaN` SpaceWhiteCard (reminder card and notification ask).
+* `CaP` FiltersSheet, `CaQ` SearchScreen (decks and questions given as text lines), `CaR` WhoCardsPageContent, `CaS` CardLookPicker (the three looks of the image card, used on the share and download screens).
 
 ## 6. Pages and screens
 
@@ -57,15 +58,13 @@ Code date says which commit day the screens were read from.
 **1. Start** (code 29 Dec): splash; onboarding 1 to 4; welcome; sign in empty; sign in filled.
 
 **2. Home** (code 29 Dec for who cards, 20 Dec for the rest, colors 29 Dec): default; centered card on its back; who card after its deck; who card turned (Keep them in mind); who card that came back for a person.
-Empty artboards waiting: filters sheet off; filters sheet on; search "apart" (decks and questions); search "nickname" (questions only); search "debrief" (decks only).
+Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks and questions); search "nickname" (questions only); search "debrief" (decks only).
 
 **3. Quick Mix** (code 20 Dec): default; changed selection; no questions (not reachable with today's content); three players from a Quick Mix with the from deck line (short, medium, long).
 
-**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long).
-Empty artboards waiting: share screen (Natural Reach); download screen.
+**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) with a person picked and the image on; download screen.
 
-**5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short and medium.
-Empty artboards waiting: saved questions deck player long; Favorites settings sheet.
+**5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short, medium and long (code 29 Dec); Favorites settings sheet (code 29 Dec).
 
 **6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask.
 
@@ -73,25 +72,22 @@ Empty artboards waiting: saved questions deck player long; Favorites settings sh
 
 **8. Person settings** (code 29 Dec): nothing set; some answers; everything set.
 
-**9. More** (code 29 Dec): guest with banners; signed in, notifications off; signed in, notifications on; page Notifications and reminders off; the same page on with all options open.
-Empty artboards waiting: page Who comes to mind? on with hidden items; the same page off.
+**9. More** (code 29 Dec): guest with banners; signed in, notifications off; signed in, notifications on; page Notifications and reminders off; the same page on with all options open; page Who comes to mind? on with hidden items; the same page off.
 
-## 7. Prepared content for the waiting screens
+## 7. Example content in use
 
-* Saved questions player, long: "What's something you bought recently that made you feel fancier than you actually are?", from Weeks Apart, heart saved.
-* Favorites settings (`FavoritesSettingsView.swift`): "Saved questions deck" with the switch "Pin "Stuck With Me" to the top"; "Clear data" with "Clear favorite decks" and "Clear saved questions" and their counts.
-* Filters (`FiltersView.swift`): off shows only the switch and "65 decks to explore". On shows Audience, Closeness and Category with one switch per option. Example: 6+ people, Just met and Work & Ambition off gives "64 decks matching filters".
-* Search (`HomeSearchOverlay.swift`, `HomeSearchResults.swift`): field "Decks and questions" with Cancel; decks as compact deck cards, questions as compact question cards with the mini deck. "apart": Weeks Apart, Years Apart and 5 questions. "nickname": 3 questions, no deck. "debrief": Weekend Debrief, no question.
-* Who comes to mind? page (`WhoCardsPage.swift`): main switch; off shows the reason text; on shows "Hidden by you" with the groups Topics, All cards from a deck, Single questions, each row with Show again or Undo.
-* Share screen (`NaturalReachView.swift`): title Share, the question, "Who are you thinking of?" chips, recency and closeness pickers, "Send the question as an image" with the look picker, Customize message, Message with Shuffle, "Continue to share".
-* Download screen (`SaveCardView.swift`): title Download, the question, "Choose a look" (White card, Card in the deck's frame, Card in the deck's color), "Copy the question", "Continue to download".
+* Search: "apart" gives Weeks Apart, Years Apart and 5 questions; "nickname" gives 3 questions and no deck; "debrief" gives Weekend Debrief and no question. Real results from `decks.json` and `questions.json`.
+* Filters on: 6+ people, Just met and Work & Ambition off gives "64 decks matching filters".
+* Share and download screens: "When did you feel closest to me?" from Still Close; the message lines come from `messages.json` (ongoing, kind of close).
+* Who comes to mind? page: the hidden items are invented (topic Siblings, decks Founding Solo and Old Classmates, one question from Weeks Apart).
 
 ## 8. Known gaps
 
-* Not built at all: the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
+* Not built at all: the share screen with Customize message open and without a person, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
 * Your Space sections and Quick Mix were read on 20 Dec and not checked again.
-* The follow up offer card uses the wrong color for its suggestion box (should be `#F2F2F7`).
-* Not checked by screenshot: onboarding 2 to 4, sign in empty, two Person settings states, two signed in More states, Your Space C to F, who card front, the download icon in the player.
+* On the Who comes to mind? page the group label sits above its card; in the code it sits inside the card.
+* The search screens show no keyboard and no tab bar; whether the tab bar stays visible was not read from the code.
+* Not checked by screenshot: onboarding 2 to 4, sign in empty, two Person settings states, two signed in More states, Your Space C to F, who card front, filters off, search "nickname" and "debrief", Favorites settings, Who comes to mind? off.
 
 ## 9. Keeping it current
 
