@@ -41,7 +41,7 @@ Paper rules that matter: layout with flex only (no margin, grid or tables); artb
 ## 5. Components
 
 * `Ca1` DeckCardVertical, `Ca2` DeckCardHorizontal: deck cards on Your Space.
-* `Ca3` QuestionCard (big or small, with mini deck and send button), `Ca4` SentStub, `Ca5` PersonChip, `Ca6` SectionHeader.
+* `Ca3` QuestionCard (big or small, with mini deck and send button), `Ca4` SentStub (prop `several` for the pill shared by several people), `Ca5` PersonChip, `Ca6` SectionHeader.
 * `Ca7` TabBar, `CaA` StatusBar, `CaB` PageHeader (tab pages), `CaI` DetailHeader (pushed pages).
 * `Ca8` DeckCardHome (cover), `Ca9` DeckCardHomeBack, `CaO` WhoCardHome (front, back, came back for a person).
 * `CaC` QuickMixPanel, `CaD` QuestionPlayerScreen (heart, share, download; from deck line; saved heart).
@@ -58,15 +58,15 @@ Code date says which commit day the screens were read from.
 **1. Start** (code 29 Dec): splash; onboarding 1 to 4; welcome; sign in empty; sign in filled; your name after signing up, empty and typed (`SetDisplayNameView.swift`).
 
 **2. Home** (code 29 Dec for who cards, 20 Dec for the rest, colors 29 Dec): default; centered card on its back; who card after its deck; who card turned (Keep them in mind); who card that came back for a person.
-Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks and questions); search "nickname" (questions only); search "debrief" (decks only).
+Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks and questions); search "nickname" (questions only); search "debrief" (decks only); filters on, with the dot on the filter icon and "64 of 65 decks". The card back shows the saved count ("60 questions, 2 saved").
 
 **3. Quick Mix** (code 20 Dec): default; changed selection; no questions (not reachable with today's content); three players from a Quick Mix with the from deck line (short, medium, long).
 
-**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) in four cases (no names yet with both pickers; names shown and nobody picked; a person picked with the recency known; a person picked with both answers known); the same screen with Customize message open in three cases (as it starts; greeting and Qwava mention off with low pressure and catchup on; every line on with the link off); the name prompt after a send with no name (`SharePersonPrompt.swift`, no chips); download screen; depth filter open (`DepthFilterSheet` in `QuestionPlayerView.swift`).
+**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: a player with the dot on the depth filter icon; share screen (Natural Reach) in four cases (no names yet with both pickers; names shown and nobody picked; a person picked with the recency known; a person picked with both answers known); the same screen with Customize message open in three cases (as it starts; greeting and Qwava mention off with low pressure and catchup on; every line on with the link off); the name prompt after a send with no name (`SharePersonPrompt.swift`, no chips); download screen; depth filter open (`DepthFilterSheet` in `QuestionPlayerView.swift`).
 
 **5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short, medium and long (code 29 Dec); Favorites settings sheet (code 29 Dec).
 
-**6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask; H a sent question opened with the mini deck at the bottom (`SpaceQuestionDetailView.swift`, code 29 Dec); I the sheet from its three dots, who it went to (`SpaceSentInfoSheet.swift`); J the same sheet with the menu of a name open.
+**6. Your Space** (sections code 20 Dec, top zone code 29 Dec, colors 29 Dec; order of sections and the shared pill code 29 Dec: Your people above Sent out lately, one pill "Sent to Anna and Jonas" for a question sent to both): A new user with placeholders; B active user; C birthday card; D birthday card and reminder card; E plan card; F plan card and reminder card; G mix of birthday, plan, reminder and notification ask; H a sent question opened with the mini deck at the bottom (`SpaceQuestionDetailView.swift`, code 29 Dec); I the sheet from its three dots, who it went to (`SpaceSentInfoSheet.swift`); J the same sheet with the menu of a name open.
 
 **7. Person page** (code 29 Dec): slot as recommendation; slot as the ask "How close are you?"; slot as follow up offer. Same history under all three.
 
@@ -83,13 +83,11 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file holds 68 screens.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 70 now.
 
 **Out of date (the screen exists, the app changed since)**
 
-* Your Space B to G: since 27 Dec the default order has Your people above Sent out lately, and a question sent to several people shares one pill ("Sent to Anna and Jonas"). The file still shows the old order and one pill per person.
-* Home cover back: the count line now also shows the saved count ("3 saved"). The filter icon gets a dot while filters are on, on Home and in the player.
-* Your Space sections and Quick Mix were read on 20 Dec and not checked again.
+* Your Space sections (apart from their order and the shared pill) and Quick Mix were read on 20 Dec and not checked again.
 
 **Missing screens, inside the app**
 
