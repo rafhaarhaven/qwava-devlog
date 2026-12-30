@@ -49,7 +49,7 @@ Paper rules that matter: layout with flex only (no margin, grid or tables); artb
 * `CaG` PersonAskCard, `CaH` FollowUpOfferCard, `CaJ` PersonSettingsScreen.
 * `CaK` MoreContent, `CaL` NotificationsPageContent.
 * `CaM` SpaceDeckColorCard (birthday card and plan card), `CaN` SpaceWhiteCard (reminder card and notification ask).
-* `CaP` FiltersSheet, `CaQ` SearchScreen (decks and questions given as text lines), `CaR` WhoCardsPageContent, `CaS` CardLookPicker (the three looks of the image card, used on the share and download screens).
+* `CaP` FiltersSheet, `CaQ` SearchScreen (decks and questions given as text lines), `CaR` WhoCardsPageContent, `CaS` CardLookPicker (the three looks of the image card, used on the share and download screens), `CaT` ShareScreen (three of the four share cases; the fourth is built from plain layers).
 
 ## 6. Pages and screens
 
@@ -62,7 +62,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 **3. Quick Mix** (code 20 Dec): default; changed selection; no questions (not reachable with today's content); three players from a Quick Mix with the from deck line (short, medium, long).
 
-**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) with a person picked and the image on; download screen.
+**4. Question player** (code 20 Dec, toolbar 29 Dec): three players from a deck (short, medium, long). Code 29 Dec: share screen (Natural Reach) in four cases (no names yet with both pickers; names shown and nobody picked; a person picked with the recency known; a person picked with both answers known); download screen.
 
 **5. Favorites** (code 20 Dec): empty shelf; saved questions card first; saved questions deck player short, medium and long (code 29 Dec); Favorites settings sheet (code 29 Dec).
 
@@ -83,7 +83,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 ## 8. Known gaps
 
-* Not built at all: the share screen with Customize message open and without a person, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
+* Not built at all: the share screen with Customize message open, the search screen with no result, the who card's Not for me dialog, the completed screen of a deck, the depth sheet of the player, the question detail view, the "See all" pages of Your Space, the Your Space settings and section order, the daily archive, the widget tutorial, alerts and confirmation dialogs, iPad layouts, German and Spanish, dark mode, Android.
 * Your Space sections and Quick Mix were read on 20 Dec and not checked again.
 * On the Who comes to mind? page the group label sits above its card; in the code it sits inside the card.
 * The search screens show no keyboard and no tab bar; whether the tab bar stays visible was not read from the code.
