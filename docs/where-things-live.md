@@ -32,6 +32,7 @@ The map of documentation locations. This file lists locations only, never conten
 - **Pitch Research & Data**: the sources behind the pitch's market and loneliness numbers. Same rule.
 - **Next Level**: product evolution: the ten ideas by pillar and the Qwava Plus candidate list. The input for business model and pitch roadmap work. Same rule.
 - **Business Plan**: the money logic: Qwava Plus pricing, free caps, revenue scenarios, costs and break even, later revenue, and the investor narrative. Same rule.
+- **Roadmap 2027: the road to Web Summit**: the main plan for the year: the goal, the steps by quarter, what counts as an activated user, and the build order. The single place for the order and the dates; Next Level, the Business Plan and the growth page follow it. Read before any roadmap, strategy or pitch work. Same rule.
 
 ## Code (the truth for constants and behavior)
 
