@@ -74,6 +74,19 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 **9. More** (code 29 Dec): guest with banners; signed in, notifications off; signed in, notifications on; page Notifications and reminders off; the same page on with all options open; page Who comes to mind? on with hidden items; the same page off.
 
+**Added 2027 01 01** (code of 31 Dec 2026, commit `5ed62a9`), 47 screens, the file holds 117:
+
+* Start: sign in with the alert "Reset your password?".
+* Home, row three: sort menu (long press on shuffle); who card with the dialog "What should Qwava hide?"; the reminder offer after Remind me; search with nothing typed; search with "Nothing came up."
+* Question player, row two and the end of row one: completed screen in three cases (every question played on the deck color; "That's this round of X" with the hint about other depths; Quick Mix, plain); alert "Go to original deck?"; depth sheet with a grey level and the grey switch; name prompt in three cases (chips, two chips picked, a new name typed); the card "Want a gentle nudge to stay in touch with Anna?" after a named send.
+* Favorites: alerts "Clear favorite decks?" and "Clear saved questions?"; sort menu.
+* Your Space: K settings sheet; L and M its two Clear alerts; N Arrange your page; O the same for a new user; P See all decks (Recently played); Q its sort menu; R See all sent; S Daily questions; T a question opened that was never sent; U detail of the names menu on a shared pill.
+* Person page: slot as birthday card; the asks "How did you meet?", "What do you both enjoy?", "How far apart do you live?"; the Noted stub.
+* Person settings: alert "Delete Anna?"; detail of the three states of the Remind me box while reminders cannot run.
+* More: alerts Install on Apple Watch, Reset settings, Sign out, Sign out without saving, Delete your account, Enter your password; the two keep or leave questions after sign in; Edit name; widget tutorial (video as a labeled frame); detail of the Language and Start page menus.
+
+How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `Pa9`) creates several artboards at once, each a `div` with `position: absolute`, `left`, `top`, width 402. Helper constants and small functions before the JSX are allowed. System alerts, menus and dims are plain layers drawn on top of the screen with `position: absolute`. New component: `CaW` CompletedScreen. `Ca4` has the prop `several`, `Ca9` the prop `savedCount`, `CaB` and `CaD` the prop `filterDot`, `CaQ` shows the placeholder with an empty query and "Nothing came up." with a query and no results.
+
 ## 7. Example content in use
 
 * Search: "apart" gives Weeks Apart, Years Apart and 5 questions; "nickname" gives 3 questions and no deck; "debrief" gives Weekend Debrief and no question. Real results from `decks.json` and `questions.json`.
@@ -83,7 +96,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 70 now.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 117 since 2027 01 01.
 
 **Out of date (the screen exists, the app changed since)**
 
@@ -91,13 +104,10 @@ Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava,
 
 **Missing screens, inside the app**
 
-* Player: the completed screen ("Done!" in the deck's colors, and "That's this round of X" when the depth filter holds questions back); the alert "Go to original deck?"; the depth sheet with a grey level and with the grey switch "Save a question here first."
-* Home: the sort menu behind a long press on shuffle (four options); the who card dialog Not for me; the offer to turn on reminders after Remind me (`ReminderOfferOverlay.swift`); search with nothing typed and with "Nothing came up."
-* Favorites: its sort menu; the two Clear alerts.
-* Your Space: the settings sheet (`YourSpaceSettingsView.swift`); Arrange your page (`SpaceArrangeView.swift`); the See all pages (all played decks with its sort menu, sent out lately, daily questions); a question opened that was never sent (no dots); the menu on a pill for several people.
-* Person page: the birthday card in the slot; the asks with chips (how you met, what you both enjoy, how far apart); the Noted stub; the alert Delete person; the notification ask inside the Remind me box; the card after a send "Want a gentle nudge to stay in touch with James?" (`NotificationAskOverlay.swift`).
-* Name prompt after a send: with chips and with a name typed.
-* More: Edit name; the widget tutorial; the alerts (Install on Apple Watch, Reset settings, Sign out, Sign out without saving, Delete your account, Enter your password); the keep or leave question on sign in; Reset your password; the language and start page menus open.
+* Alerts not drawn: "Could not delete your account", the notice after an unexpected sign out.
+* The who card dialog for a question with a topic ("Hide questions about siblings?"); the reminder offer in its phone settings variant ("Open Settings") and its link variant ("Turn on reminders?").
+* See all decks in its other sorts (Most played with its groups, A to Z, In deck order, Still to explore) and the empty lines of the three See all pages.
+* Arrange your page with an own order (the link "Back to the default order" active).
 
 **Missing, outside the app's own screens**
 
