@@ -116,7 +116,7 @@ The families (English):
 - reconnecting: Months Apart, Back Again, Years Apart
 - dating: First Date, Tell Me More
 - old times: Old Classmates, Old Colleagues, Still Close, Play & Nostalgia, Then vs Now
-- family: Growing Up, Sibling Stories, Around the Table, Before I Was Born, Your Age, My Age
+- family: Growing Up, Sibling Stories, Around the Table, Before I Was Born
 - generations: Before I Was Born, Your Age, My Age
 - work life: Career Journeys, Between Meetings, Team Sync, Creative Collab, Old Colleagues
 - founders: Ideas & Ventures, Startup Talk, Founding Solo
@@ -135,7 +135,7 @@ The families (English):
 - hard times: No Right Words, Real Resilience
 - celebrations: Make a Wish, Around the Table
 
-The family words in German and Spanish, settled as the decks come up (English, German, Spanish):
+The family words in all three languages (English, German, Spanish). All 70 decks have their keywords since 1 January 2027:
 
 - catching up, Was gibt's Neues, ponerse al día
 - reconnecting, Wieder melden, retomar contacto
@@ -157,8 +157,10 @@ The family words in German and Spanish, settled as the decks come up (English, G
 - free time, Freizeit, tiempo libre
 - family, Familie, familia
 - rest, Erholung, descanso
+- celebrations, Feste, celebraciones
+- generations, Generationen, generaciones
 
-Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country. Game On left "game night": it is about sport, and stays in "free time".
+Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country. Game On left "game night": it is about sport, and stays in "free time". Your Age, My Age left "family": it is also for a student or a younger colleague, and keeps "generations".
 
 No family yet: Cultural Bits, Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
 
