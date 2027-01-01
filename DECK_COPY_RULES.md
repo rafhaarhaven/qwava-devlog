@@ -1,6 +1,6 @@
 # Qwava Deck Copy Rules
 
-The single source of truth for writing deck titles, subtitles, descriptions, explanations, and personalization labels. Read this before writing or editing any deck-facing text. `decks.json` and `deck_labels.json` (served from the CDN) are what the app actually reads; Raf applies edits to them manually. For question writing, read `QUESTION_WRITING_RULES.md` instead.
+The single source of truth for writing deck titles, subtitles, descriptions, explanations, search keywords, and personalization labels. Read this before writing or editing any deck-facing text. `decks.json` and `deck_labels.json` (served from the CDN) are what the app actually reads; Raf applies edits to them manually. For question writing, read `QUESTION_WRITING_RULES.md` instead.
 
 ## Where each text lives
 
@@ -76,6 +76,19 @@ The front color is the calm base; all decks should feel like one family. Check e
 - When a range changes, decks move in proportion to how far out they are. Never push them all to the same edge value.
 - Show new front colors on the card with the real image, old next to new, with the hex. Raf tests them in Figma before the CSV is made.
 - The last agreed colors of all decks are in `tools/deck_colors_snapshot.csv` (number, title, back, front, outline, subtitle, spot). Compare a new export with it first, and replace it whenever Raf confirms new values in the sheet.
+
+## Search keywords (decks sheet)
+
+Each deck has six search keywords per language, in the columns `keywords`, `keywords_de` and `keywords_es` of the `decks` sheet, separated by a pipe. They let the search find a deck by words that are not in its copy.
+
+- Six per deck and language.
+- Words people would type into search, one or two words each.
+- Never a word that is already in that deck's title, subtitle, description, explanation or category names in the same language; the search finds those anyway.
+- Not translations: each language gets the words its speakers use.
+- A mix per deck: who it is for, the situation, and other words for the topic.
+- No keyword that promises something the deck is not.
+- Normal spelling per language, so German nouns keep their capital letter. No dashes.
+- Check every set with a script: six entries, no repeat inside the set, none found in the deck's own copy.
 
 ## deck_key naming
 

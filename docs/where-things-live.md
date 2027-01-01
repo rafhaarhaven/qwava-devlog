@@ -33,6 +33,7 @@ The map of documentation locations. This file lists locations only, never conten
 - **Next Level**: product evolution: the ten ideas by pillar and the Qwava Plus candidate list. The input for business model and pitch roadmap work. Same rule.
 - **Business Plan**: the money logic: Qwava Plus pricing, free caps, revenue scenarios, costs and break even, later revenue, and the investor narrative. Same rule.
 - **Roadmap 2027: the road to Web Summit**: the main plan for the year: the goal, the steps by quarter, what counts as an activated user, and the build order. The single place for the order and the dates; Next Level, the Business Plan and the growth page follow it. Read before any roadmap, strategy or pitch work. Same rule.
+- **Smarter deck recommendations**: the plan to make the recommendation for a person read the deck rows: the new `deck_filters` columns, keywords for search, the five app steps, and how it fits with the labels. Read before any work on recommendations, person matching, search keywords or the labels of decks 66 to 70.
 
 ## Code (the truth for constants and behavior)
 
