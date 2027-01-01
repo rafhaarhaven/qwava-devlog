@@ -83,7 +83,8 @@ Each deck has six search keywords per language, in the columns `keywords`, `keyw
 
 - Six per deck and language.
 - Words people would type into search, one or two words each.
-- Never a word that is already in that deck's title, subtitle, description, explanation or category names in the same language; the search finds those anyway.
+- Never a word that is already in that deck's title, subtitle, description or explanation in the same language; the search finds those anyway.
+- A word from a category name is allowed when the deck should lead for it: a category is shared by many decks, a keyword belongs to one, and a keyword match ranks above a category match. Example: "relationship" on Still Curious.
 - Not translations: each language gets the words its speakers use.
 - A mix per deck: who it is for, the situation, and other words for the topic.
 - No keyword that promises something the deck is not.
