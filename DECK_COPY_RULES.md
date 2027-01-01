@@ -120,7 +120,7 @@ The families (English):
 - generations: Before I Was Born, Your Age, My Age
 - work life: Career Journeys, Between Meetings, Team Sync, Creative Collab, Old Colleagues
 - founders: Ideas & Ventures, Startup Talk, Founding Solo
-- abroad: Across the Map, Crossing Borders, Cultural Bits
+- abroad: Across the Map, Crossing Borders
 - travel: Next Stop, Lisbon First Time, Crossing Borders
 - city life: Lisbon First Time, Berlin Unfiltered, Local Secrets
 - icebreakers: Hot Takes, Tiny Theories, The Story Behind, Hidden Talents, Networking Unplug, Shared Struggles
@@ -150,10 +150,14 @@ The family words in German and Spanish, settled as the decks come up (English, G
 - routines, Routinen, rutinas
 - hard times, Schwere Zeiten, momentos duros
 - game night, Spieleabend, noche de juegos
+- weekend, Wochenende, fin de semana
+- seasons, Jahreszeiten, estaciones
+- city life, Stadtleben, vida de ciudad
+- pop culture, Popkultur, cultura pop
 
-Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers".
+Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country.
 
-No family yet: Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
+No family yet: Cultural Bits, Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
 
 ## deck_key naming
 
