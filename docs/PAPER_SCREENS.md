@@ -74,7 +74,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 
 **9. More** (code 29 Dec): guest with banners; signed in, notifications off; signed in, notifications on; page Notifications and reminders off; the same page on with all options open; page Who comes to mind? on with hidden items; the same page off.
 
-**Added 2027 01 01** (code of 31 Dec 2026, commit `5ed62a9`), 47 screens, the file holds 117:
+**Added 2027 01 01** (code of 31 Dec 2026, commit `5ed62a9`), 52 screens, the file holds 122:
 
 * Start: sign in with the alert "Reset your password?".
 * Home, row three: sort menu (long press on shuffle); who card with the dialog "What should Qwava hide?"; the reminder offer after Remind me; search with nothing typed; search with "Nothing came up."
@@ -83,6 +83,7 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 * Your Space: K settings sheet; L and M its two Clear alerts; N Arrange your page; O the same for a new user; P See all decks (Recently played); Q its sort menu; R See all sent; S Daily questions; T a question opened that was never sent; U detail of the names menu on a shared pill.
 * Person page: slot as birthday card; the asks "How did you meet?", "What do you both enjoy?", "How far apart do you live?"; the Noted stub.
 * Person settings: alert "Delete Anna?"; detail of the three states of the Remind me box while reminders cannot run.
+* New page **10. Outside the app** (`PaA`): the widget Qwava in three sizes; the widget Qwava Classic in three sizes; table mode on the lock screen and in the Dynamic Island; every notification text; the watch app, its Mix Settings and the watch widget. Widget backgrounds are bundled pictures, drawn as plain color.
 * More: alerts Install on Apple Watch, Reset settings, Sign out, Sign out without saving, Delete your account, Enter your password; the two keep or leave questions after sign in; Edit name; widget tutorial (video as a labeled frame); detail of the Language and Start page menus.
 
 How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `Pa9`) creates several artboards at once, each a `div` with `position: absolute`, `left`, `top`, width 402. Helper constants and small functions before the JSX are allowed. System alerts, menus and dims are plain layers drawn on top of the screen with `position: absolute`. New component: `CaW` CompletedScreen. `Ca4` has the prop `several`, `Ca9` the prop `savedCount`, `CaB` and `CaD` the prop `filterDot`, `CaQ` shows the placeholder with an empty query and "Nothing came up." with a query and no results.
@@ -96,7 +97,7 @@ How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 117 since 2027 01 01.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 122 since 2027 01 01.
 
 **Out of date (the screen exists, the app changed since)**
 
@@ -111,7 +112,6 @@ Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava,
 
 **Missing, outside the app's own screens**
 
-* Home screen widget (two variants, three sizes), the lock screen card of a playing deck (Live Activity), the notifications, the watch app and the watch widget.
 * The three real looks of the image card (drawn simplified here).
 * iPad and iPhone Duo layouts, short screens, German and Spanish, dark mode, Android.
 
