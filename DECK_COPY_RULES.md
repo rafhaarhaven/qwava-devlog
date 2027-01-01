@@ -156,6 +156,7 @@ The family words in German and Spanish, settled as the decks come up (English, G
 - pop culture, Popkultur, cultura pop
 - free time, Freizeit, tiempo libre
 - family, Familie, familia
+- rest, Erholung, descanso
 
 Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country. Game On left "game night": it is about sport, and stays in "free time".
 
