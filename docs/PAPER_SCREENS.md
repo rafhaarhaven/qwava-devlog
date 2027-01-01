@@ -93,6 +93,14 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 * Home: the who card dialog for a topic question ("Hide questions about siblings?").
 * Question player: the image card in its three real looks (white, frame, deep), 360 by 450, positions taken from `ShareCardView.swift`.
 
+**Pages 11 and 12, added 2027 01 01**, 40 screens, the file holds 171:
+
+* **11. iPad** (`PaB`): row one portrait, 834 by 1210; row two landscape, 1210 by 834. **12. iPhone Duo** (`PaC`): row one open, 951 by 669; row two closed, 466 by 678.
+* The same ten screens in every row: Home; Home with a card on its back; Quick Mix; question player; deck completed; Favorites; Your Space (top of the page); person page; More; sign in. Each artboard is one screen high and clips what is below.
+* Rules taken from the code: wide layout (iPad and open Duo) starts the carousel at the left with cards 320 wide and no scaling; Quick Mix panel 500 wide under a header 548 wide; More and sign in in a 500 column; player text at most 640 and buttons 452 wide; Your Space sections as rows (question cards 380 wide, big deck cards 440 wide); person page as a grid of 380 columns. The closed Duo uses the phone layout.
+* Taken from Raf's simulator screenshots of Dec 2026: the iPad tab bar is a floating pill at the top with the five names; the Duo has a strip of about 86 on the right with time and wifi on top and the tab bar as a column of five icons below, floating over the cards.
+* Known differences: the Home card is the phone component scaled, so its height is about 515 where the code gives 560 on iPad and about 485 on the open Duo; the small vertical deck card stays 158 wide where the wide layout uses 210; sheets (share, filters, settings) are not drawn for these devices.
+
 How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `Pa9`) creates several artboards at once, each a `div` with `position: absolute`, `left`, `top`, width 402. Helper constants and small functions before the JSX are allowed. System alerts, menus and dims are plain layers drawn on top of the screen with `position: absolute`. New component: `CaW` CompletedScreen. `Ca4` has the prop `several`, `Ca9` the prop `savedCount`, `CaB` and `CaD` the prop `filterDot`, `CaQ` shows the placeholder with an empty query and "Nothing came up." with a query and no results.
 
 ## 7. Example content in use
@@ -104,7 +112,7 @@ How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 131 since 2027 01 01.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 171 since 2027 01 01.
 
 **Out of date (the screen exists, the app changed since)**
 
@@ -116,7 +124,7 @@ Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava,
 
 **Missing, outside the app's own screens**
 
-* iPad and iPhone Duo layouts, short screens, German and Spanish, dark mode, Android.
+* Short screens, German and Spanish, dark mode, Android; on iPad and the Duo everything beyond the ten typical screens.
 
 **Known differences in what is built**
 
