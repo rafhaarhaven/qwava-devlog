@@ -86,6 +86,13 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 * New page **10. Outside the app** (`PaA`): the widget Qwava in three sizes; the widget Qwava Classic in three sizes; table mode on the lock screen and in the Dynamic Island; every notification text; the watch app, its Mix Settings and the watch widget. Widget backgrounds are bundled pictures, drawn as plain color.
 * More: alerts Install on Apple Watch, Reset settings, Sign out, Sign out without saving, Delete your account, Enter your password; the two keep or leave questions after sign in; Edit name; widget tutorial (video as a labeled frame); detail of the Language and Start page menus.
 
+**Added later on 2027 01 01**, 9 screens, the file holds 131:
+
+* Your Space: V See all decks, Most played (groups On repeat, Often, A few times, Just once); W A to Z; X In deck order; Y Still to explore; Z Arrange your page in an own order (the link back to the default is active).
+* More: alerts "You were signed out" and "Could not delete your account" (its message is the error text of the sign in service, shown as a placeholder).
+* Home: the who card dialog for a topic question ("Hide questions about siblings?").
+* Question player: the image card in its three real looks (white, frame, deep), 360 by 450, positions taken from `ShareCardView.swift`.
+
 How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `Pa9`) creates several artboards at once, each a `div` with `position: absolute`, `left`, `top`, width 402. Helper constants and small functions before the JSX are allowed. System alerts, menus and dims are plain layers drawn on top of the screen with `position: absolute`. New component: `CaW` CompletedScreen. `Ca4` has the prop `several`, `Ca9` the prop `savedCount`, `CaB` and `CaD` the prop `filterDot`, `CaQ` shows the placeholder with an empty query and "Nothing came up." with a query and no results.
 
 ## 7. Example content in use
@@ -97,7 +104,7 @@ How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 122 since 2027 01 01.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 131 since 2027 01 01.
 
 **Out of date (the screen exists, the app changed since)**
 
@@ -105,14 +112,10 @@ Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava,
 
 **Missing screens, inside the app**
 
-* Alerts not drawn: "Could not delete your account", the notice after an unexpected sign out.
-* The who card dialog for a question with a topic ("Hide questions about siblings?"); the reminder offer in its phone settings variant ("Open Settings") and its link variant ("Turn on reminders?").
-* See all decks in its other sorts (Most played with its groups, A to Z, In deck order, Still to explore) and the empty lines of the three See all pages.
-* Arrange your page with an own order (the link "Back to the default order" active).
+* The reminder offer in its phone settings variant ("Open Settings") and its link variant ("Turn on reminders?"); the empty lines of the three See all pages.
 
 **Missing, outside the app's own screens**
 
-* The three real looks of the image card (drawn simplified here).
 * iPad and iPhone Duo layouts, short screens, German and Spanish, dark mode, Android.
 
 **Known differences in what is built**
