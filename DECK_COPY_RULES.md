@@ -125,7 +125,7 @@ The families (English):
 - city life: Lisbon First Time, Berlin Unfiltered, Local Secrets
 - icebreakers: Hot Takes, Tiny Theories, The Story Behind, Hidden Talents, Networking Unplug, Shared Struggles
 - weekend: Before Weekend, Weekend Debrief, Out Tonight
-- game night: Your Move, Play & Nostalgia, Game On
+- game night: Your Move, Play & Nostalgia
 - deep talk: Real vs Ideal, Turning Points, Real Resilience, Sliding Doors, Left Unfinished, Future Me
 - routines: The Morning, Good Nights, At Home, Digital Life, Everyday Joys
 - pop culture: Press Play, Movie Nights, Brain Food
@@ -154,8 +154,10 @@ The family words in German and Spanish, settled as the decks come up (English, G
 - seasons, Jahreszeiten, estaciones
 - city life, Stadtleben, vida de ciudad
 - pop culture, Popkultur, cultura pop
+- free time, Freizeit, tiempo libre
+- family, Familie, familia
 
-Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country.
+Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers". Cultural Bits left "abroad" for the same reason: it is about where you come from, not about living in another country. Game On left "game night": it is about sport, and stays in "free time".
 
 No family yet: Cultural Bits, Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
 
