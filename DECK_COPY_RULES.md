@@ -81,9 +81,9 @@ The front color is the calm base; all decks should feel like one family. Check e
 
 Each deck has six search keywords per language, in the columns `keywords`, `keywords_de` and `keywords_es` of the `decks` sheet, separated by a pipe. They let the search find a deck by words that are not in its copy, and they are shown on the back of the deck under the explanation (decided 1 January 2027), so they also tell the reader more about what the deck is for.
 
-- Six per deck and language.
+- Six per deck and language: up to two family words and at least four own words (see Keyword families below).
 - Words people would type into search, one or two words each.
-- Never a word that is already in that deck's title, subtitle, description or explanation in the same language; the search finds those anyway.
+- An own word is never a word that is already in that deck's title, subtitle, description or explanation in the same language; the search finds those anyway.
 - A word from a category name is allowed when the deck should lead for it: a category is shared by many decks, a keyword belongs to one, and a keyword match ranks above a category match. Example: "relationship" on Still Curious.
 - Not translations: each language gets the words its speakers use.
 - A mix per deck: who it is for, the situation, and other words for the topic.
@@ -92,7 +92,50 @@ Each deck has six search keywords per language, in the columns `keywords`, `keyw
 - No keyword longer than 16 characters, so six fit on the back in every language.
 - Nothing the deck would not say about itself out loud. "second date" on a deck that is also for new friends and colleagues fails this.
 - Normal spelling per language, so German nouns keep their capital letter. No dashes.
-- Check every set with a script: six entries, no repeat inside the set, none found in the deck's own copy, none over 16 characters.
+- Check every set with a script: six entries, no repeat inside the set, no own word found in the deck's own copy, none over 16 characters, every family word spelled exactly as in the list, no own word that is a family word or a form of one.
+
+### Keyword families
+
+Keywords are not unique per deck. A family word is a keyword shared by a small group of decks that belong together more closely than a category says (decided 1 January 2027). It lets one search show the whole group, and later a tap on a keyword can show the other decks that carry it.
+
+- A family has two to six decks. With more it turns into a category again; split it.
+- A deck carries at most two family words. A deck with no honest family gets none; never force one.
+- Family words come from the fixed list below and are spelled exactly the same on every deck. A new family is added to the list first.
+- An own word is never a family word or another form of one ("icebreaker" next to the family "icebreakers").
+- German and Spanish have their own family words, found the same way as titles, not translated one to one.
+
+Exceptions, and how to add one:
+
+- A family word stays on the card even when it is already in that deck's copy ("family" on Growing Up, "weekend" on Before Weekend). Without it the family breaks.
+- A word from a category name is allowed as a keyword when the deck should lead for it.
+- A new exception is written here with its reason and one example before it is used, so the next chat does not have to guess.
+
+The families (English):
+
+- catching up: Weeks Apart, Months Apart, What a Year, Weekend Debrief
+- reconnecting: Months Apart, Back Again, Years Apart
+- dating: First Date, Tell Me More
+- old times: Old Classmates, Old Colleagues, Still Close, Play & Nostalgia, Then vs Now
+- family: Growing Up, Sibling Stories, Around the Table, Before I Was Born, Your Age, My Age
+- generations: Before I Was Born, Your Age, My Age
+- work life: Career Journeys, Between Meetings, Team Sync, Creative Collab, Old Colleagues
+- founders: Ideas & Ventures, Startup Talk, Founding Solo
+- abroad: Across the Map, Crossing Borders, Cultural Bits
+- travel: Next Stop, Lisbon First Time, Crossing Borders
+- city life: Lisbon First Time, Berlin Unfiltered, Local Secrets
+- icebreakers: Hot Takes, Tiny Theories, The Story Behind, Hidden Talents, Networking Unplug
+- weekend: Before Weekend, Weekend Debrief, Out Tonight
+- game night: Your Move, Play & Nostalgia, Game On
+- deep talk: Real vs Ideal, Turning Points, Real Resilience, Sliding Doors, Left Unfinished, Future Me
+- routines: The Morning, Good Nights, At Home, Digital Life, Everyday Joys
+- pop culture: Press Play, Movie Nights, Brain Food
+- free time: Off the Clock, Game On, Your Move
+- seasons: The Quiet Season, The Long Days, Hot Day
+- rest: Slow Down, Crowd or Quiet, Good Nights
+- hard times: No Right Words, Real Resilience, Shared Struggles
+- celebrations: Make a Wish, Around the Table
+
+No family yet: Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
 
 ## deck_key naming
 
