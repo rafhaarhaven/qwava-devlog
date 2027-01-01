@@ -123,7 +123,7 @@ The families (English):
 - abroad: Across the Map, Crossing Borders, Cultural Bits
 - travel: Next Stop, Lisbon First Time, Crossing Borders
 - city life: Lisbon First Time, Berlin Unfiltered, Local Secrets
-- icebreakers: Hot Takes, Tiny Theories, The Story Behind, Hidden Talents, Networking Unplug
+- icebreakers: Hot Takes, Tiny Theories, The Story Behind, Hidden Talents, Networking Unplug, Shared Struggles
 - weekend: Before Weekend, Weekend Debrief, Out Tonight
 - game night: Your Move, Play & Nostalgia, Game On
 - deep talk: Real vs Ideal, Turning Points, Real Resilience, Sliding Doors, Left Unfinished, Future Me
@@ -132,8 +132,26 @@ The families (English):
 - free time: Off the Clock, Game On, Your Move
 - seasons: The Quiet Season, The Long Days, Hot Day
 - rest: Slow Down, Crowd or Quiet, Good Nights
-- hard times: No Right Words, Real Resilience, Shared Struggles
+- hard times: No Right Words, Real Resilience
 - celebrations: Make a Wish, Around the Table
+
+The family words in German and Spanish, settled as the decks come up (English, German, Spanish):
+
+- catching up, Was gibt's Neues, ponerse al día
+- reconnecting, Wieder melden, retomar contacto
+- dating, Dating, citas
+- old times, Alte Zeiten, viejos tiempos
+- work life, Berufsleben, vida laboral
+- abroad, Ausland, en el extranjero
+- founders, Gründen, emprender
+- travel, Reisen, viajes
+- deep talk, Tiefe Gespräche, charla profunda
+- icebreakers, Eisbrecher, rompehielos
+- routines, Routinen, rutinas
+- hard times, Schwere Zeiten, momentos duros
+- game night, Spieleabend, noche de juegos
+
+Read a deck's copy again before giving it a family word: Shared Struggles sat in "hard times" in the first list, but it is a light deck about everyday annoyances and moved to "icebreakers".
 
 No family yet: Unwritten Rules, Shifting Roles, Food, Simply, Dressed for It, Worth It, Still Curious. "couples" becomes a family when a second deck for partners exists.
 
