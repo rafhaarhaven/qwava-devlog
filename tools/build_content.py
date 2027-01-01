@@ -15,6 +15,11 @@ LIVE_DIR is the folder with the current live files (Qwava/Qwava in the iOS
 repo). It is read only: the checks compare against it and read
 person_matching.json from it.
 
+Optional columns (January 2027), each used only when the sheet has it: the match
+columns in deck_filters build person_matching.json, person_closeness joins
+deck_filters.json, and keywords, keywords_de, keywords_es in decks give every deck
+a keywords list in its language. Without them the build is exactly as before.
+
 The checks run first. Any blocker stops the build and nothing is written.
 Warnings are printed and the build goes ahead.
 After the build it reports what changed compared to the live files.
@@ -85,6 +90,54 @@ def build_decks(rows, keys, code):
     return [localized(r, keys, {k: k + "_" + code for k in keys if k + "_" + code in r}) for r in rows]
 
 
+def split_list(cell):
+    """A pipe separated cell as a list, without empty parts."""
+    return [p.strip() for p in cell.split("|") if p.strip()]
+
+
+def deck_entries(rows, code=None):
+    """The deck file of one language (code None is English). When the decks sheet has a
+    keywords column, every deck also gets its keywords of that language as a list."""
+    out = [pick(r, DECK_KEYS) for r in rows] if code is None else build_decks(rows, DECK_KEYS, code)
+    if rows and "keywords" in rows[0]:
+        col = "keywords" if code is None else "keywords_" + code
+        for entry, r in zip(out, rows):
+            entry["keywords"] = split_list(r.get(col, ""))
+    return out
+
+
+# person_matching.json, built from the match columns of deck_filters (since January 2027).
+# The option keys and their order are the ones the apps know; a new chip is added here first.
+MATCH_SECTIONS = [  # (section in the json, column in deck_filters, options in file order)
+    ("interests", "match_interests", ["sports", "food", "movies", "music", "books", "travel", "games",
+                                      "style", "going_out", "tech", "startups"]),
+    ("how_met", "match_how_met", ["close_family", "extended_family", "childhood", "school", "university",
+                                  "work", "through_friends", "hobby", "neighbors", "online", "traveling",
+                                  "networking"]),
+    ("proximity", "match_distance", ["same_city", "nearby", "same_country", "abroad"]),
+    ("rhythm", "match_rhythm", ["every_week", "every_month", "now_and_then"]),
+]
+MATCH_VERSION = 4  # 3 was the last file written by hand
+
+
+def has_match_columns(filters):
+    return bool(filters) and "match_how_met" in filters[0]
+
+
+def build_matching(filters):
+    """Which decks each person setting unlocks, in deck order, plus the general pool."""
+    out = {"version": MATCH_VERSION}
+    for section, col, options in MATCH_SECTIONS:
+        out[section] = {o: [r["deck_key"] for r in filters if o in split_list(r.get(col, ""))] for o in options}
+    out["general"] = [r["deck_key"] for r in filters if r.get("general", "").strip() == "yes"]
+    return out
+
+
+def filter_keys(filters):
+    """person_closeness joins the deck filter file once the sheet has the column."""
+    return FILTER_KEYS + (["person_closeness"] if filters and "person_closeness" in filters[0] else [])
+
+
 def build_labels(rows, code=None):
     """One entry per deck in deck_order, with its tags; a row with no tag gives an empty list.
     code None is English; otherwise the label comes from label_<code>."""
@@ -115,9 +168,12 @@ def build(csv_dir, out_dir):
     follow_ups = read_csv(csv_dir, "follow_ups")
     messages = read_csv(csv_dir, "messages")
 
-    write_json(out_dir, "decks", [pick(r, DECK_KEYS) for r in decks])
+    filters = read_csv(csv_dir, "deck_filters")
+    write_json(out_dir, "decks", deck_entries(decks))
     write_json(out_dir, "decksfav", [pick(r, FAV_KEYS) for r in fav])
-    write_json(out_dir, "deck_filters", [pick(r, FILTER_KEYS) for r in read_csv(csv_dir, "deck_filters")])
+    write_json(out_dir, "deck_filters", [pick(r, filter_keys(filters)) for r in filters])
+    if has_match_columns(filters):
+        write_json(out_dir, "person_matching", build_matching(filters))
     write_json(out_dir, "deck_labels", build_labels(labels))
     write_json(out_dir, "questions", [pick(r, QUESTION_KEYS) for r in questions])
     write_json(out_dir, "follow_ups", [pick(r, FOLLOW_UP_KEYS) for r in follow_ups])
@@ -129,7 +185,7 @@ def build(csv_dir, out_dir):
     for code, _ in langs:
         p = code + "_"
         names = {r["deck_key"]: r["title_" + code] for r in decks}
-        write_json(out_dir, p + "decks", build_decks(decks, DECK_KEYS, code))
+        write_json(out_dir, p + "decks", deck_entries(decks, code))
         write_json(out_dir, p + "decksfav", build_decks(fav, FAV_KEYS, code))
         write_json(out_dir, p + "deck_labels", build_labels(labels, code))
         qs = []
@@ -238,6 +294,61 @@ def check(csv_dir, live_dir):
             allowed(r[kind], kind, where)
         if r["recommend"] == "quiet" and not r["quiet_days"].isdigit():
             B(f"{where}: recommend is quiet but quiet_days is not a number")
+    if has_match_columns(filters):
+        for r in filters:
+            where = f"deck_filters '{r['deck_key']}'"
+            for _, col, options in MATCH_SECTIONS:
+                for v in split_list(r.get(col, "")):
+                    if v not in options:
+                        B(f"{where}: '{v}' is not an allowed {col}")
+            if r.get("general", "").strip() not in ("", "yes"):
+                B(f"{where}: general is '{r['general']}', it can only be yes or empty")
+            only = split_list(r.get("person_closeness", ""))
+            for v in only:
+                if v not in ALLOWED["closeness"]:
+                    B(f"{where}: '{v}' is not an allowed person_closeness")
+                elif v not in r["closeness"].split("|"):
+                    W(f"{where}: person_closeness '{v}' is not among the deck's own closeness levels")
+            matched = any(split_list(r.get(col, "")) for _, col, _ in MATCH_SECTIONS) or r.get("general", "").strip()
+            if r["recommend"] == "never" and matched:
+                W(f"{where}: recommend is never, so its match columns and general have no effect")
+
+    # keywords (optional columns in decks): six per deck and language, shown on the deck back
+    if decks and "keywords" in decks[0]:
+        kw_cols = [("keywords", "English", "")] + [("keywords_" + c, names[c], "_" + c) for c in codes]
+        for col, lang, suffix in kw_cols:
+            if col not in decks[0]:
+                B(f"decks: the {col} column is missing")
+                continue
+            used = {}
+            for r in decks:
+                for k in split_list(r[col]):
+                    used.setdefault(k.lower(), []).append(r["deck_key"])
+            for k, where_used in used.items():
+                if len(where_used) > 6:
+                    W(f"decks: {lang} keyword '{k}' is on {len(where_used)} decks, a family has six at most")
+            for r in decks:
+                where = f"decks '{r['deck_key']}'"
+                words = split_list(r[col])
+                if not words:
+                    if split_list(r["keywords"]):
+                        B(f"{where}: has English keywords but none in {lang}")
+                    else:
+                        W(f"{where}: no keywords")
+                    continue
+                if DASH.search(r[col]):
+                    B(f"{where}: dash in {col}: {r[col]}")
+                if len(words) != 6:
+                    W(f"{where}: {len(words)} {lang} keywords, not six")
+                if len({k.lower() for k in words}) != len(words):
+                    W(f"{where}: a {lang} keyword appears twice")
+                text = " ".join(r.get(f + suffix, "") for f in ("title", "subtitle", "description", "explanation")).lower()
+                for k in words:
+                    if len(k) > 16:
+                        W(f"{where}: {lang} keyword '{k}' has {len(k)} characters, over 16")
+                    own = len(used[k.lower()]) == 1
+                    if own and all(re.search(r"(?<![^\W\d_])" + re.escape(t), text) for t in k.lower().split()):
+                        W(f"{where}: {lang} keyword '{k}' is already in the deck's own copy")
 
     # deck_labels
     seen_tags = set()
@@ -381,9 +492,13 @@ def check(csv_dir, live_dir):
             if n > avgs[c]:
                 W(f"questions '{r['question_id']}' (new): {names[c]} {n} characters, over the {names[c]} average {avgs[c]:.1f}")
 
-    # person matching only points at real decks
-    matching = read_live(live_dir, "person_matching")
-    if matching:
+    # person matching only points at real decks (with the match columns it is built from deck_filters)
+    matching = None if has_match_columns(filters) else read_live(live_dir, "person_matching")
+    if has_match_columns(filters):
+        for r in filters:
+            if r["deck_key"] not in deck_set:
+                B(f"deck_filters: deck '{r['deck_key']}' is not in decks")
+    elif matching:
         for group, table in matching.items():
             if isinstance(table, dict):
                 for option, deck_list in table.items():
@@ -444,7 +559,8 @@ def changes(out_dir, live_dir):
                     gone_ids.add(i)
             for i in new_map.keys() & old_map.keys():
                 a, b = old_map[i], new_map[i]
-                if a == b:
+                # a field that is new in the file and still empty is no edit
+                if {k: v for k, v in a.items() if v != ""} == {k: v for k, v in b.items() if v != ""}:
                     continue
                 edited_ids.add(i)
                 for field in dict.fromkeys(list(a) + list(b)):
@@ -462,7 +578,7 @@ def changes(out_dir, live_dir):
                                         details.append(f"{label} '{i}' ({lang}): tag '{t}' {k}: "
                                                        f"{short(ta[t].get(k, ''))}  →  {short(tb[t].get(k, ''))}")
                         continue
-                    if a.get(field) != b.get(field):
+                    if a.get(field, "") != b.get(field, ""):
                         details.append(f"{label} '{i}' edited ({lang}), {field}: "
                                        f"{short(a.get(field, ''))}  →  {short(b.get(field, ''))}")
             common_old = [r[idkey] for r in old if r[idkey] in new_map]
@@ -479,6 +595,39 @@ def changes(out_dir, live_dir):
             summary.append(f"{name}: {len(new_ids)} new, {len(gone_ids)} removed, {len(edited_ids)} edited"
                            + (", order changed" if order_changed else ""))
     return summary, details
+
+
+def matching_changes(out_dir, live_dir):
+    """What the built person_matching.json changes against the live one, in plain lines."""
+    new, old = read_live(out_dir, "person_matching"), read_live(live_dir, "person_matching")
+    if new is None:
+        return []
+    if old is None:
+        return ["person_matching.json: no live file to compare with"]
+    lines, reordered = [], False
+    for section, _, options in MATCH_SECTIONS:
+        if section not in old:
+            filled = {o: d for o, d in new[section].items() if d}
+            lines.append(f"person_matching {section}: new section" + (f", {short(filled)}" if filled else ", still empty"))
+            continue
+        for o in dict.fromkeys(list(old[section]) + options):
+            a, b = old[section].get(o, []), new[section].get(o, [])
+            for k in [k for k in b if k not in a]:
+                lines.append(f"person_matching {section} '{o}': deck '{k}' is new")
+            for k in [k for k in a if k not in b]:
+                lines.append(f"person_matching {section} '{o}': deck '{k}' is removed")
+            reordered = reordered or (set(a) == set(b) and a != b)
+    a, b = old.get("general", []), new["general"]
+    for k in [k for k in b if k not in a]:
+        lines.append(f"person_matching general: deck '{k}' is new")
+    for k in [k for k in a if k not in b]:
+        lines.append(f"person_matching general: deck '{k}' is removed")
+    reordered = reordered or (set(a) == set(b) and a != b)
+    if reordered:
+        lines.append("person_matching: same decks, but in deck order now, so which deck shows on which day can shift")
+    if old.get("version") != new["version"]:
+        lines.append(f"person_matching version: {old.get('version')}  →  {new['version']}")
+    return lines
 
 
 if __name__ == "__main__":
@@ -499,6 +648,10 @@ if __name__ == "__main__":
     build(csv_dir, out_dir)
     print(f"\nBuilt into {out_dir}")
     summary, details = changes(out_dir, live_dir)
+    matching_lines = matching_changes(out_dir, live_dir)
+    if matching_lines:
+        summary.append(f"person_matching: built from deck_filters, {len(matching_lines)} lines below")
+        details += matching_lines
     print("\nChanges compared to the live files:")
     if not summary:
         print("  none, the new files are identical to the live ones")
