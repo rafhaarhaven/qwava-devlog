@@ -79,7 +79,7 @@ The front color is the calm base; all decks should feel like one family. Check e
 
 ## Search keywords (decks sheet)
 
-Each deck has six search keywords per language, in the columns `keywords`, `keywords_de` and `keywords_es` of the `decks` sheet, separated by a pipe. They let the search find a deck by words that are not in its copy.
+Each deck has six search keywords per language, in the columns `keywords`, `keywords_de` and `keywords_es` of the `decks` sheet, separated by a pipe. They let the search find a deck by words that are not in its copy, and they are shown on the back of the deck under the explanation (decided 1 January 2027), so they also tell the reader more about what the deck is for.
 
 - Six per deck and language.
 - Words people would type into search, one or two words each.
@@ -88,8 +88,11 @@ Each deck has six search keywords per language, in the columns `keywords`, `keyw
 - Not translations: each language gets the words its speakers use.
 - A mix per deck: who it is for, the situation, and other words for the topic.
 - No keyword that promises something the deck is not.
+- Every keyword reads well as a tag on the card: it finishes the sentence "this deck is about" or "this deck is for". A search phrase like "how are you" fails this.
+- No keyword longer than 16 characters, so six fit on the back in every language.
+- Nothing the deck would not say about itself out loud. "second date" on a deck that is also for new friends and colleagues fails this.
 - Normal spelling per language, so German nouns keep their capital letter. No dashes.
-- Check every set with a script: six entries, no repeat inside the set, none found in the deck's own copy.
+- Check every set with a script: six entries, no repeat inside the set, none found in the deck's own copy, none over 16 characters.
 
 ## deck_key naming
 
