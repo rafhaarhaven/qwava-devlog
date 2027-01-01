@@ -101,6 +101,14 @@ Also, code 29 Dec: filters sheet off; filters sheet on; search "apart" (decks an
 * Taken from Raf's simulator screenshots of Dec 2026: the iPad tab bar is a floating pill at the top with the five names; the Duo has a strip of about 86 on the right with time and wifi on top and the tab bar as a column of five icons below, floating over the cards.
 * Known differences: the Home card is the phone component scaled, so its height is about 515 where the code gives 560 on iPad and about 485 on the open Duo; the small vertical deck card stays 158 wide where the wide layout uses 210; sheets (share, filters, settings) are not drawn for these devices.
 
+**Page 13, added 2027 01 01**, 65 artboards, the file holds 236:
+
+* **13. All decks, front and back** (`PaD`): one artboard per deck, named by number and title, front (`Ca8`) and back (`Ca9`) side by side, five per row in deck order.
+* Where each value comes from: texts and colors from `decks.json` (the number on the cover uses `credits_color`, the back uses the three `explanation` colors); "Best suited for", "Participant familiarity level" and "Category" from `deck_filters.json` with the words of `Models/Filters.swift`; the question count is counted from `questions.json`.
+* To rebuild after a content change: make one row per deck from those three files and pass the rows inside a single `write_jsx` call; a file cannot be passed.
+* Corrected on the way: `Ca9` showed a line "Conversation level" and the old audience words. The deck data carries no depth or vibe, so the app shows neither line; `Ca9` now hides empty lines, and the five older back screens changed with it.
+* Not shown: highlight labels on the cover (they depend on day and time) and the saved count.
+
 How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `Pa9`) creates several artboards at once, each a `div` with `position: absolute`, `left`, `top`, width 402. Helper constants and small functions before the JSX are allowed. System alerts, menus and dims are plain layers drawn on top of the screen with `position: absolute`. New component: `CaW` CompletedScreen. `Ca4` has the prop `several`, `Ca9` the prop `savedCount`, `CaB` and `CaD` the prop `filterDot`, `CaQ` shows the placeholder with an empty query and "Nothing came up." with a query and no results.
 
 ## 7. Example content in use
@@ -112,7 +120,7 @@ How they were built: one `write_jsx` call on the page root (`root_node_Pa1` to `
 
 ## 8. Known gaps
 
-Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 171 since 2027 01 01.
+Checked on 2026 12 30 against the iOS code of 29 Dec and the Notion page "Qwava, What the App Does Today". The file held 68 screens then; it holds 236 since 2027 01 01.
 
 **Out of date (the screen exists, the app changed since)**
 
