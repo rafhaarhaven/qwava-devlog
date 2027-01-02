@@ -71,6 +71,8 @@ The IDs are the link between the English, German and Spanish rows. **Never renum
 - `¿Estás seguro?` in an alert becomes the question itself: `¿Quieres borrarlo?`.
 - `listo` about the reader becomes `¿Empezamos?` or `Todo listo`, where `listo` agrees with `todo`.
 - `amigo` about the reader becomes `amistad`: `¿Qué hace buena una amistad?`.
+- `juntos` about the reader and one other person picks a gender for both. "Back when we worked together" is `en nuestro antiguo trabajo` or `en aquel trabajo`; "since we got together" is `desde que somos pareja`; "both of us, far apart" is `tú allá y yo aquí`.
+- `nuestra amistad` leaves out family. Where a deck must also work for a cousin (Across the Map), say `lo nuestro` or `tú y yo`.
 
 **The self.** `el niño que fuiste` picks a gender. Use `tu yo de la infancia`, `tu yo del futuro`, `tu yo de antes`, `tu mejor versión`.
 

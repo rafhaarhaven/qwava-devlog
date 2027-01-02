@@ -1,11 +1,11 @@
 # Qwava Question Writing Rules
 
-The single source of truth for writing and editing Qwava conversation questions and their follow ups. Read this before writing or editing any question. A chat that has read this file, `GERMAN_COPY_RULES.md` and `DECK_COPY_RULES.md` needs no handover.
+The single source of truth for writing and editing Qwava conversation questions and their follow ups. Read this before writing or editing any question. A chat that has read this file, `GERMAN_COPY_RULES.md`, `SPANISH_COPY_RULES.md` and `DECK_COPY_RULES.md` needs no handover.
 
 ## Where the content lives
 
-- The Google Sheets `questions` and `follow_ups` are the working surface. Each holds English and German side by side.
-- `questions.json` and `follow_ups.json` (plus their German files, served from the CDN) are exported from the sheets. They are what the app and the widgets read.
+- The Google Sheets `questions` and `follow_ups` are the working surface. Each holds English, German and Spanish side by side.
+- `questions.json` and `follow_ups.json` (plus their German and Spanish files, served from the CDN) are exported from the sheets. They are what the app and the widgets read.
 - Claude never edits the sheets. Raf attaches fresh CSV exports at the start of a session, Claude delivers CSV rows in the sheet's exact column order, Raf pastes them, then sends the export back for a check before any JSON export. Never work from an old copy; ask for a fresh export.
 - The Notion question pages have drifted and do not count.
 
@@ -19,12 +19,12 @@ One sentence, one question mark. Every question in the library has exactly one.
 
 ## Length (the hard rule)
 
-- Before writing anything, calculate the current global average character length from the fresh export with a script. It moves as the library changes. In October 2026: 67.1 in English (median 67) and 60.2 in German, over 3,560 questions in 55 decks. Recompute it every session; do not assume, and do not trust an older number anywhere else.
-- Every new question must be at or below that global average. No exceptions without flagging first. Shorter and punchier is always preferred.
-- Hard ceiling: no question over 86 characters, in either language.
+- **The ceiling is the rule that counts: no question over 86 characters, in any language.** 86 is the longest question in the library, so it is proven to fit. Raf (January 2027): it does not matter if some questions are longer than the average; what matters is that none is longer than the longest one we have.
+- The average is the aim for a deck as a whole, not a limit for every row. Before writing anything, calculate the current global average character length from the fresh export with a script. It moves as the library changes. In January 2027, before decks 66 to 70: 64.4 in English, 59.5 in German and 61.0 in Spanish, over 4,330 questions in 65 decks; with the 420 questions of decks 66 to 70: 63.4, 59.1 and 60.2 over 4,750. Recompute it every session; do not assume, and do not trust an older number anywhere else.
+- A new deck's own average stays at or below the global one. A single row may run longer when its meaning needs the words. Shorter and punchier is still preferred, and English rows stay at or below the average unless there is a reason.
 - Measure by character count, not word count.
-- Widget eligible questions go shorter still: at or below the eligible average (57.6 in English in October 2026), never over 78, and with no very long single words, which overflow the watch and widget display.
-- German has its own length rules. They are in `GERMAN_COPY_RULES.md` under "Length rules for questions and follow ups" and "Long words".
+- Widget eligible questions go shorter still: at or below the eligible average (56.8 in English, 55.3 in German, 53.9 in Spanish in January 2027), never over 78, and with no very long single words, which overflow the watch and widget display.
+- German and Spanish have their own length rules. They are in `GERMAN_COPY_RULES.md` under "Length rules for questions and follow ups" and "Long words", and in `SPANISH_COPY_RULES.md` under "Length" and "Long words".
 - Always verify with a script before presenting. See "The script check" below. Never eyeball it.
 
 ## Tone of voice (write for the ear, not the eye)
@@ -46,7 +46,7 @@ No hyphens and no em dashes in any question or follow up (or in any reply). Use 
 
 - Every question is tagged depth (light, medium, or deep) and vibe (fun or serious).
 - When adding to a deck, first read the deck's existing questions and check its current depth and vibe mix, then fill the gaps rather than piling onto what it already has.
-- A new deck has 60 questions. The depth targets come from the deck's `depth_default`: at least 15 questions per depth, and 20 or more for each depth in the default. See "Attributes" in `DECK_COPY_RULES.md`. The most common split is 25 light, 20 medium, 15 deep.
+- A new deck has 60 questions. A deck Raf expects to be used a lot gets 80 or 100 (Months Apart and Across the Map have 100, Old Colleagues and Tell Me More 80); the extra questions go mostly to the depths in the deck's default, so a user who never finds the filter still sees most of the deck. The depth targets come from the deck's `depth_default`: at least 15 questions per depth, and 20 or more for each depth in the default. See "Attributes" in `DECK_COPY_RULES.md`. The most common split is 25 light, 20 medium, 15 deep.
 - Library mix in October 2026, as orientation: light 41 percent, medium 34, deep 25; fun 48 percent, serious 52. Light is mostly fun and deep is mostly serious. Deep and fun together is rare (61 questions) and worth adding where a deck allows it.
 
 ## Per question fields beyond depth and vibe
@@ -55,9 +55,20 @@ No hyphens and no em dashes in any question or follow up (or in any reply). Use 
 - `group_only`: `TRUE` only when the question needs several people in the room ("Who here...", "Who at this table..."). Empty otherwise. 73 questions have it, 54 of them in Around the Table.
 - `note`: leave empty unless there is a reason.
 
-## German is written in the same step
+## German and Spanish are written in the same step
 
-A question or follow up without its German is not done. Write both languages together, set `de_status` to `done`, and follow `GERMAN_COPY_RULES.md` for everything German: `du`, gender neutral for the reader, settled vocabulary, long words, length.
+A question or follow up without its German and its Spanish is not done. Write all three languages together, set `de_status` and `es_status` to `done`, and follow `GERMAN_COPY_RULES.md` and `SPANISH_COPY_RULES.md` for everything in those languages: `du` and `tú`, gender neutral for the reader, settled vocabulary, long words, length.
+
+## Decks written for one person
+
+Decks 66 to 70 (Months Apart, Old Colleagues, Tell Me More, Across the Map, Still Curious) are each about one specific person in the user's life, so the app can recommend them for a saved person and a question can go out as a message. Questions for a deck like this pass one more test: would the user send this, alone, as a text to the person the deck is for, and would that person enjoy answering in writing?
+
+- Answerable in a few lines of text. Nothing that needs a long evening.
+- It reads as a question to "you" from "me". "We" and "us" are welcome where the deck is about a shared past.
+- The anchor sits in the text, because no deck name shows in a message: "in the last few months", "since we last talked", "at our old job", "where you live", "when we met", "before we met".
+- No "who here", no table, no group. `group_only` stays empty.
+- Go past the basic questions. Raf asked for curious questions that no other card game has, and for the ones people do not ask only because they forget ("What's in your fridge now that wasn't a few months ago?", "What do I still believe about you that's months out of date?").
+- What each of the five decks is and is not (no guilt about the silence in Months Apart; nothing "new", no regret and no visit plans in Across the Map, which must also work for family; Tell Me More is not a dating deck; Still Curious assumes no children, marriage or shared home) is in their rows of the `decks` sheet and in the live questions. Read a deck's questions before adding to it.
 
 ## Fixing existing questions that are too long
 
@@ -70,24 +81,26 @@ The July 2026 cleanup pass is done: bulk shortening applied, longest question no
 
 Deliver new questions as a CSV with the columns of the `questions` sheet, in this order:
 
-`deck_key, deck_name, question_id, question, note, depth, vibe, widget_eligible, question_de, de_status, closeness, group_only`
+`deck_key, deck_name, question_id, question, note, depth, vibe, widget_eligible, question_de, de_status, question_es, es_status, closeness, group_only`
+
+This is the order of the January 2027 export. Always take the order from the fresh export, not from this file, and deliver without a header row, in a file with a name of its own (`questions_66_months_01_to_60.csv`).
 
 - `question_id` is `<deck_key>_<number>`, two digits (`career_01`), three from 100 on (`meetings_100`). Continue from the deck's current highest number. Never renumber or reuse an id.
-- Set `widget_eligible` to FALSE by default; only TRUE for questions that pass the widget eligibility rules below.
+- Set `widget_eligible` to FALSE by default; only TRUE for questions that pass the widget eligibility rules below. Since January 2027 the marks are set while the deck is written, not in a later pass: test every candidate in all three languages and tell Raf which ones were marked.
 
 ## Widget eligibility (the daily question pool)
 
-The daily question is a mindful pause: someone opening their phone in a free minute and reading one instead of doomscrolling. 377 questions are in the pool (October 2026). A question can be widget eligible only if it is:
+The daily question is a mindful pause: someone opening their phone in a free minute and reading one instead of doomscrolling. 433 questions are in the pool (January 2027). A question can be widget eligible only if it is:
 
 - **Standalone:** makes full sense read cold, no deck context, no partner needed, no setup.
 - **Universal:** no job, career, startup, team, or networking framing (the user might be a student or not working).
 - **Not place bound:** no "this city," "here," "in Lisbon."
 - **Not time bound:** no "this weekend," "this week," "tonight," "this season." Evergreen "lately" or "recently" is fine.
-- **Short and display safe:** at or below the eligible average, never over 78, no long words.
+- **Short and display safe:** at or below the eligible average in each of the three languages, never over 78, no long words.
 
 The deck does not matter. Any question that passes every test above on its own can be eligible, whatever deck it comes from. City decks, work decks and day or season decks rarely qualify, only because most of their questions fail those tests. Prefer a spread across decks over many questions from one.
 
-There is no depth rule for the pool for now. In October 2026 it is 58 percent light, 27 medium and 15 deep, and that balance is fine. The 377 questions are enough for about a year; the mix gets discussed again when the pool is extended.
+There is no depth rule for the pool for now. In October 2026 it is 58 percent light, 27 medium and 15 deep, and that balance is fine. The pool is enough for more than a year; the mix gets discussed again when the pool is extended.
 
 ## Follow ups
 
@@ -158,12 +171,13 @@ Columns of the `follow_ups` sheet, in this order:
 Run it on every new question and follow up, English and German, before anything is shown or delivered. Print per row:
 
 1. Length, and whether it is over the current average or a hard ceiling (question 86, widget 78, follow up 67).
-2. Dash check, curly quote check, stray spaces, ends with a question mark.
+2. Dash check, curly quote check, stray spaces, ends with a question mark. Spanish rows also get the checks listed in `SPANISH_COPY_RULES.md` (one `¿`, accents, vosotros and voseo, the gender and regional watch lists).
 3. Banned words in both languages. German needs a word boundary and the conjugated forms: `(?<![a-zäöüß])verhalten`, `verhält`, `verhielt`. Expect a false hit on `Verhältnis`.
-4. Duplicate check against the WHOLE library in both languages, and inside the new batch. For follow ups that means all 7,300 existing rows. Short follow ups collide often, German more than English.
+4. Duplicate check against the WHOLE library in all three languages, and inside the new batch. Add a near match check (for example `difflib` at 0.86) and read every hit: it catches a question that another deck already asks in almost the same words. For follow ups that means all 7,300 existing rows. Short follow ups collide often, German more than English.
 5. Ids: right format, continuing in order, one row per question, and for follow ups exactly one `question` and one `question_2` row per question with matching depth and vibe.
 6. Depth and vibe counts against the deck's targets.
-7. The widest word, German and English, by the player width rule in `GERMAN_COPY_RULES.md` (327 points).
+7. The widest word in every language, by the player width rule in `GERMAN_COPY_RULES.md` (327 points).
+8. For a deck with an anchor (a time, a place, a shared past): every row in every language contains an anchor word. German and Spanish lose the anchor most easily.
 
 When Raf sends the export back after pasting, compare it row by row with what was delivered and with the previous export, so a shifted or half pasted block is caught before the JSON export.
 
